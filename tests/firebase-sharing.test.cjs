@@ -327,7 +327,7 @@ test('export API uses the saved first assignee and keeps legacy multiple assignm
   assert.equal(requests.length, 2, 'no export request without a saved assignee');
 });
 
-test('new projects inherit the chosen individual, further new projects retain it, and loaded assignments survive', () => {
+test('new projects use the logged-in staff member, follow account switches, and preserve loaded assignments', () => {
   const React = require('react');
   const values = [], refs = [], setters = [];
   let index = 0, refIndex = 0;
@@ -348,7 +348,8 @@ test('new projects inherit the chosen individual, further new projects retain it
   setters[6]([{ id: 'go', name: '豪志', active: true }]);
   render().startNewProject();
   assert.equal(alerts.length, 1);
-  render().startNewProject('go');
+  setters[3]({ uid: 'go' });
+  render().startNewProject();
   assert.deepEqual([...render().state.assigneeIds], ['go']);
   assert.equal(render().state.assigneeNames.go, '豪志');
   render().startNewProject();
@@ -359,6 +360,14 @@ test('new projects inherit the chosen individual, further new projects retain it
   assert.deepEqual([...render().state.assigneeIds], ['legacy-a', 'legacy-b']);
   render().startNewProject();
   assert.deepEqual([...render().state.assigneeIds], ['go']);
+  setters[6]([{ id: 'go', name: '豪志', active: true }, { id: 'other', name: '別担当', active: true }]);
+  setters[3]({ uid: 'other' });
+  render().startNewProject();
+  assert.deepEqual([...render().state.assigneeIds], ['other']);
+  assert.equal(render().state.assigneeNames.other, '別担当');
+  setters[6]([{ id: 'other', name: '別担当', active: false }]);
+  render().startNewProject();
+  assert.equal(alerts.length, 2);
 });
 
 test('first visit on the production host can initialize auth without build variables or storage', async () => {
