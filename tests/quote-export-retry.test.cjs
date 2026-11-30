@@ -268,6 +268,7 @@ test('email authentication lands on the project list even when the editor lock r
       useRef: initial => { const i = refIndex++; return refs[i] ??= { current: initial }; }
     },
     './store': { initialState: blank, isBlankEstimate: () => false, PROJECT_LIST_STEP: 7 },
+    './login-assignee': load('lib/login-assignee.ts'),
     './project-repository': { watchMembership: (_uid, next) => { next({ active: true }, false); return () => {}; } },
     './shared-project-cache': { readSharedCache: () => cache, overlayPending: value => value.projects },
     './firebase-client': {

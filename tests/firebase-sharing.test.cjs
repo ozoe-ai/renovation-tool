@@ -341,6 +341,7 @@ test('new projects use the logged-in staff member, follow account switches, and 
     },
     './store': { initialState: empty, newEstimateState: empty, isBlankEstimate: () => false, PROJECT_LIST_STEP: 7 },
     './project-repository': {}, './firebase-client': {},
+    './login-assignee': load('lib/login-assignee.ts'),
     './shared-project-cache': { overlayPending: cache => cache.projects }
   }, { window: { alert: message => alerts.push(message) } });
   const render = () => { index = refIndex = 0; return context.AppProvider({ children: null }).props.value; };
@@ -368,6 +369,42 @@ test('new projects use the logged-in staff member, follow account switches, and 
   setters[6]([{ id: 'other', name: '別担当', active: false }]);
   render().startNewProject();
   assert.equal(alerts.length, 2);
+});
+
+test('all eleven login addresses resolve existing staff IDs and exact folder names', () => {
+  const { LOGIN_ASSIGNEE_NAMES, resolveLoginAssignee } = load('lib/login-assignee.ts');
+  assert.equal(Object.keys(LOGIN_ASSIGNEE_NAMES).length, 11);
+  const staff = Object.values(LOGIN_ASSIGNEE_NAMES).map((name, index) => ({
+    id: `legacy-${index}`, name: name.replace(/\s/g, ''), active: true,
+  }));
+  Object.entries(LOGIN_ASSIGNEE_NAMES).forEach(([email, name], index) => {
+    const assigned = resolveLoginAssignee({ uid: `auth-${index}`, email: ` ${email.toUpperCase()} ` }, staff);
+    assert.equal(assigned.id, `legacy-${index}`);
+    assert.equal(assigned.name, name, 'export folder must use the requested name');
+  });
+  assert.equal(resolveLoginAssignee(null, staff), undefined);
+  assert.equal(resolveLoginAssignee({ uid: 'unknown', email: 'unknown@norbdence.com' }, staff), undefined);
+  assert.equal(resolveLoginAssignee({ uid: 'auth', email: 'ozoe@norbdence.com' }, [{ id: 'ozoe', name: '尾添', active: false }]), undefined);
+});
+
+test('new project buttons work regardless of list filters and without passing a filter assignee', () => {
+  const React = require('react');
+  for (const person of [null, 'another-person']) {
+    const states = ['', 'all', person];
+    const calls = [];
+    const component = load('components/screens/ProjectListScreen.tsx', {
+      '@/lib/WizardContext': { useApp: () => ({ projects: [], staff: [], pendingIds: [], hasUnsavedChanges: false, startNewProject: (...args) => calls.push(args) }) },
+      react: { ...React, useState: () => [states.shift(), () => {}], useMemo: f => f() },
+    });
+    const visit = element => {
+      if (!element || typeof element !== 'object') return;
+      if (element.type === 'button' && element.props.children === '新規作成') element.props.onClick();
+      React.Children.forEach(element.props?.children, visit);
+    };
+    visit(component.ProjectListScreen());
+    assert.equal(calls.length, 2);
+    calls.forEach(args => assert.equal(args.length, 0));
+  }
 });
 
 test('first visit on the production host can initialize auth without build variables or storage', async () => {

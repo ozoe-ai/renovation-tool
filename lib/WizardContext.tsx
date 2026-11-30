@@ -12,6 +12,7 @@ import {
   StaffMember,
 } from "./types";
 import * as store from "./store";
+import { resolveLoginAssignee } from "./login-assignee";
 import * as projectRepository from "./project-repository";
 import { overlayPending, readSharedCache, writeSharedCache, type SharedCache } from "./shared-project-cache";
 import {
@@ -425,7 +426,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const startNewProject = useCallback(() => {
-    const assignee = staff.find(member => member.id === authUser?.uid && member.active);
+    const assignee = resolveLoginAssignee(authUser, staff);
     if (!assignee) {
       window.alert("ログイン中の担当者情報を確認できません。担当者情報の読み込み後に再度お試しください。");
       setState(s => ({ ...s, currentStep: store.PROJECT_LIST_STEP }));
