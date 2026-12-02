@@ -97,6 +97,8 @@ const VALUE_LABELS: Record<string, string> = {
   single: "片開き",
   double: "両開き",
   sliding: "引戸",
+  square: "スクエア",
+  round: "ラウンド",
   advance: "アドバンス",
   oredo: "折れ戸",
   ryobiraki: "両開き",
@@ -213,12 +215,20 @@ export function buildItemSelections(item: SelectedWorkItem) {
   }
 
   Object.entries(item).forEach(([key, value]) => {
+    if (item.concentSwitchTypes && key === "concentSwitchType") return;
     if (!isSelectionField(key, value)) return;
     const valueText = translateSelectionValue(value);
     if (!valueText || usedValues.has(valueText)) return;
     selections.push({ label: FIELD_LABELS[key] || key, value: valueText });
     usedValues.add(valueText);
   });
+
+  if (item.concentSwitchTypes) {
+    for (const type of item.concentSwitchTypes) {
+      const label = ({ square: "スクエア", round: "ラウンド", advance: "アドバンス" } as Record<string, string>)[type] ?? type;
+      selections.push({ label: "種類", value: `${label}：${item.concentSwitchQuantities?.[type] ?? 0}` });
+    }
+  }
 
   return selections;
 }

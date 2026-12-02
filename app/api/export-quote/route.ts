@@ -113,6 +113,8 @@ const VALUE_LABELS: Record<string, string> = {
   single: "片開き",
   double: "両開き",
   sliding: "引戸",
+  square: "スクエア",
+  round: "ラウンド",
   advance: "アドバンス",
   oredo: "折れ戸",
   ryobiraki: "両開き",

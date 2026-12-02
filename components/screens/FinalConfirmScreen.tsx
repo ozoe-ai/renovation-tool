@@ -1,5 +1,6 @@
 "use client";
 
+import { expandItemVariants } from "@/lib/item-variants";
 import React, { useState, useRef, useEffect } from "react";
 import { useApp } from "@/lib/WizardContext";
 import { formatItemSelectionSummary, normalizeRoomLabel } from "@/lib/item-display";
@@ -78,7 +79,7 @@ export function FinalConfirmScreen() {
       const response = await fetch("/api/export-quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(exportState),
+        body: JSON.stringify({ ...exportState, selectedWorkItems: expandItemVariants(exportState.selectedWorkItems) }),
       });
       const result = await response.json().catch(() => null);
 
@@ -104,7 +105,7 @@ export function FinalConfirmScreen() {
   };
 
   // Group items by room
-  const grouped = state.selectedWorkItems.reduce<Record<string, typeof state.selectedWorkItems>>(
+  const grouped = expandItemVariants(state.selectedWorkItems).reduce<Record<string, typeof state.selectedWorkItems>>(
     (acc, item) => {
       const roomLabel = normalizeRoomLabel(item.roomLabel);
       if (!acc[roomLabel]) acc[roomLabel] = [];

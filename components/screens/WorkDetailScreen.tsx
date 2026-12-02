@@ -598,7 +598,7 @@ export function WorkDetailScreen() {
   const [toiletTowelRingPhotos, setToiletTowelRingPhotos] = useState<string[]>(item?.toiletTowelRingPhotos ?? []);
 
   // ===== コンセント・スイッチプレート state =====
-  const [concentSwitchType, setConcentSwitchType] = useState(item?.concentSwitchType ?? "");
+  const [concentSwitchTypes, setConcentSwitchTypes] = useState<string[]>(item?.concentSwitchTypes ?? (item?.concentSwitchType ? [item.concentSwitchType] : []));
   const [concentSwitchQuantities, setConcentSwitchQuantities] = useState<Record<string, number>>({
     square: item?.concentSwitchQuantities?.square ?? (item?.concentSwitchType === "square" ? item?.qty ?? 1 : 0),
     round: item?.concentSwitchQuantities?.round ?? (item?.concentSwitchType === "round" ? item?.qty ?? 1 : 0),
@@ -1034,9 +1034,9 @@ export function WorkDetailScreen() {
   useEffect(() => {
     if (!showConcentSwitchType) return;
     setQty(
-      Object.values(concentSwitchQuantities).reduce((total, quantity) => total + parseIntegerQuantity(String(quantity)), 0)
+      concentSwitchTypes.reduce((total, type) => total + parseIntegerQuantity(String(concentSwitchQuantities[type] ?? 0)), 0)
     );
-  }, [concentSwitchQuantities, showConcentSwitchType]);
+  }, [concentSwitchQuantities, concentSwitchTypes, showConcentSwitchType]);
 
   // 全体項目：分電盤
   const isZentaiHanbantai = masterDef?.id.includes("zentai_hanbantai");
@@ -1765,7 +1765,8 @@ export function WorkDetailScreen() {
       yoshitsuOutsetKatahikiRailWidth: showYoshitsuTateguChange && yoshitsuTateguSpec === "アウトセット片引き" ? yoshitsuOutsetKatahikiRailWidth : undefined,
       yoshitsuOutsetKatahikiCh: showYoshitsuTateguChange && yoshitsuTateguSpec === "アウトセット片引き" ? yoshitsuOutsetKatahikiCh : undefined,
       // コンセント・スイッチプレート
-      concentSwitchType: showConcentSwitchType ? concentSwitchType : undefined,
+      concentSwitchType: showConcentSwitchType ? concentSwitchTypes[0] : undefined,
+      concentSwitchTypes: showConcentSwitchType ? concentSwitchTypes : undefined,
       concentSwitchQuantities: showConcentSwitchType ? concentSwitchQuantities : undefined,
       // 分電盤
       hanbantaiIseten: showHanbantaiOptions ? hanbantaiIseten : undefined,
@@ -3196,28 +3197,6 @@ export function WorkDetailScreen() {
           <>
             <div className="space-y-2">
               <label className="text-sm font-medium text-foreground block">種類</label>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { value: "square", label: "スクエア" },
-                  { value: "round", label: "ラウンド" },
-                  { value: "advance", label: "アドバンス" },
-                ].map((opt) => (
-                  <button
-                    key={opt.value}
-                    onClick={() => setConcentSwitchType(concentSwitchType === opt.value ? "" : opt.value)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      concentSwitchType === opt.value
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
-                    }`}
-                  >
-                    {opt.label}
-                    {opt.value === "advance" && (
-                      <span className="ml-1 text-xs text-amber-600">金額高</span>
-                    )}
-                  </button>
-                ))}
-              </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -3228,9 +3207,10 @@ export function WorkDetailScreen() {
                 <button
                   key={opt.value}
                   type="button"
-                  onClick={() => setConcentSwitchType(concentSwitchType === opt.value ? "" : opt.value)}
+                  onClick={() => setConcentSwitchTypes((prev) => prev.includes(opt.value) ? prev.filter((value) => value !== opt.value) : [...prev, opt.value])}
+                  aria-pressed={concentSwitchTypes.includes(opt.value)}
                   className={`rounded-lg border p-3 text-center space-y-2 transition-colors ${
-                    concentSwitchType === opt.value ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+                    concentSwitchTypes.includes(opt.value) ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
                   }`}
                 >
                   <img src={CONCENT_SWITCH_IMAGES[opt.value]} alt={opt.label} className="h-28 w-full object-contain rounded-md bg-muted" />

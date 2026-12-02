@@ -202,7 +202,13 @@ export function copyRoomWorkItems(state: AppState, sourceRoomKey: string, target
 
   const targetRoomLabel = targetRoom.label;
   const copiedItems = sourceItems.map((item, index) => ({
-    ...item,
+    ...structuredClone(item),
+    workItemId: item.workItemId.startsWith(`${sourceRoomKey}_`)
+      ? `${targetRoomKey}_${item.workItemId.slice(sourceRoomKey.length + 1)}`
+      : item.workItemId,
+    baseWorkItemId: item.baseWorkItemId?.startsWith(`${sourceRoomKey}_`)
+      ? `${targetRoomKey}_${item.baseWorkItemId.slice(sourceRoomKey.length + 1)}`
+      : item.baseWorkItemId,
     roomKey: targetRoom.roomKey,
     roomLabel: targetRoomLabel,
     instanceId: `${item.baseWorkItemId || item.workItemId}-${targetRoom.roomKey}-${Date.now()}-${index}-${Math.random().toString(36).substr(2, 9)}`,

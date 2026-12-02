@@ -490,6 +490,7 @@ export interface SelectedWorkItem {
   kaidanPhoto?: string; // 階段仕様写真
   // コンセント・スイッチプレート用フィールド
   concentSwitchType?: string; // スクエア / ラウンド / アドバンス
+  concentSwitchTypes?: string[]; // 未設定の旧データは concentSwitchType を使用
   concentSwitchQuantities?: Record<string, number>; // 種類ごとの数量
   concentSwitchPhotos?: string[]; // 複数の画像
   // 分電盤用フィールド

@@ -1,4 +1,5 @@
-﻿import { createSign } from "crypto";
+﻿import { expandItemVariants } from "./item-variants";
+import { createSign } from "crypto";
 import type { AppState, SelectedWorkItem } from "./types";
 import { formatItemDisplayName, normalizeRoomLabel } from "./item-display";
 
@@ -167,7 +168,7 @@ function optionalNumber(item: SelectedWorkItem, keys: string[]) {
 }
 
 function groupItems(items: SelectedWorkItem[]) {
-  return items.reduce<Array<{ roomLabel: string; items: SelectedWorkItem[] }>>((groups, item) => {
+  return expandItemVariants(items).reduce<Array<{ roomLabel: string; items: SelectedWorkItem[] }>>((groups, item) => {
     const roomLabel = normalizeRoomLabel(item.roomLabel);
     const existing = groups.find((group) => group.roomLabel === roomLabel);
     if (existing) {
