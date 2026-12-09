@@ -34,7 +34,7 @@ export function ProductSelectionSection({ title, candidates, selectedProduct, ph
             key={candidate.id}
             onClick={() => onSelect(candidate)}
             className={`rounded-lg border p-3 cursor-pointer transition-colors ${
-              selectedProduct === candidate.id ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+              selectedProduct === candidate.id ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
             }`}
           >
             <div className="flex items-start justify-between gap-3">

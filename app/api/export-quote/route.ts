@@ -359,6 +359,7 @@ export async function POST(request: NextRequest) {
       assigneeId, assigneeName, assigneeIds: state.assigneeIds,
       projectName: state.projectName || "", customerName: "", honorific: "様", discount: 0,
       total: totalAmount, totalAmount, quoteTotal: totalAmount,
+      memo: state.memo || "",
       estimateAmountCell: "BC6", estimateAmount: totalAmount, items: buildGasItems(state),
     };
     // UI filters/navigation, timestamps, credentials and sync metadata are excluded.

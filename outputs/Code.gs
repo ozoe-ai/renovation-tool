@@ -37,7 +37,7 @@ function createEstimateSpreadsheet_(payload) {
   var reused = payload._journal.status === 'complete';
   if (!reused) {
     payload._stage = 'write';
-    writeToOriginalTemplate_(sheet, customerName, honorific, projectName, groupedItems, discount);
+    writeToOriginalTemplate_(sheet, customerName, honorific, projectName, groupedItems, discount, payload.memo);
     SpreadsheetApp.flush();
   }
   payload._stage = 'verify';
@@ -53,7 +53,7 @@ function createEstimateSpreadsheet_(payload) {
   };
 }
 
-function writeToOriginalTemplate_(sheet, customerName, honorific, projectName, groupedItems, discount) {
+function writeToOriginalTemplate_(sheet, customerName, honorific, projectName, groupedItems, discount, memo) {
   var startRow = 9;
   var row = startRow;
   var itemStartRow = startRow;
@@ -114,13 +114,43 @@ setNoteTextRed_(sheet.getRange(row, 1));
 
   row = row + 3;
 
+  var memoStartRow = row;
+  row = writeGlobalMemo_(sheet, row, memo);
+  var memoEndRow = row;
   totalRow = writeRemarksAndTotals_(sheet, row, itemStartRow, itemLastRow, discount);
 
   applyOriginalStyleRules_(sheet, totalRow);
+  if (memoEndRow > memoStartRow) {
+    sheet.getRange(memoStartRow, 1, memoEndRow - memoStartRow, 1).setWrap(true);
+  }
   highlightGroupRows_(sheet, totalRow);
   applyAllBorders_(sheet, 8, totalRow);
 }
 
+
+function writeGlobalMemo_(sheet, row, memo) {
+  var text = String(memo || '').replace(/\r\n?/g, '\n');
+  if (!text.trim()) return row;
+  var width = Math.max(1, Math.floor((sheet.getColumnWidth(1) - 16) / 12));
+  text.split('\n').forEach(function (line) {
+    var chunks = [], chunk = '', used = 0;
+    Array.from(line).forEach(function (character) {
+      var size = /[\u0020-\u007e]/.test(character) ? 0.6 : character === '\t' ? 4 : 1;
+      if (chunk && used + size > width) { chunks.push(chunk); chunk = ''; used = 0; }
+      chunk += character;
+      used += size;
+    });
+    chunks.push(chunk);
+    chunks.forEach(function (part) {
+      copyTemplateRowFormat_(sheet, 10, row);
+      sheet.getRange(row, 1, 1, 7).clearContent();
+      sheet.getRange(row, 1).setValue(part).setWrap(true).setVerticalAlignment('middle');
+      sheet.setRowHeight(row, 30);
+      row += 1;
+    });
+  });
+  return row;
+}
 
 function writeRemarksAndTotals_(sheet, row, itemStartRow, itemLastRow, discount) {
   var remarksTitleRow = row;

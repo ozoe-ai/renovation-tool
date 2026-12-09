@@ -103,8 +103,8 @@ function ButtonGroup({
               onClick={() => onChange(value === option ? "" : option)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 value === option
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-input text-foreground hover:bg-accent"
+                  ? "bg-[#DCEEFF] text-foreground"
+                  : "border border-input text-foreground hover:bg-[#EAF4FC]"
               } ${isDisabled ? "opacity-40 cursor-not-allowed hover:bg-transparent" : ""}`}
             >
               {option}
@@ -254,7 +254,7 @@ export function KitchenBodySection({ state, onChange, onUnitPriceChange }: Props
                     if (!candidate.ihPending) onUnitPriceChange(candidate.price);
                   }}
                   className={`rounded-lg border p-3 cursor-pointer transition-colors ${
-                    state.selectedMaker === candidate.maker ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+                    state.selectedMaker === candidate.maker ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">

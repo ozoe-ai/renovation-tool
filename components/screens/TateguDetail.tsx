@@ -109,8 +109,8 @@ function OptionButtons({ label, options, value, onChange }: {
             onClick={() => onChange(value === o.value ? "" : o.value)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               value === o.value
-                ? "bg-primary text-primary-foreground"
-                : "border border-input text-foreground hover:bg-accent"
+                ? "bg-[#DCEEFF] text-foreground"
+                : "border border-input text-foreground hover:bg-[#EAF4FC]"
             }`}
           >
             {o.label}
@@ -270,8 +270,8 @@ export function TateguAccessoryControls({
                 }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? "bg-primary text-primary-foreground"
-                    : "border border-input text-foreground hover:bg-accent"
+                    ? "bg-[#DCEEFF] text-foreground"
+                    : "border border-input text-foreground hover:bg-[#EAF4FC]"
                 }`}
               >
                 <img

@@ -1,5 +1,5 @@
 import { AppState, SelectedWorkItem, RoomCountSettings, LoanCalc, ProjectStatus, SavedEstimateProject } from "./types";
-import { generateRooms } from "./config";
+import { generateRooms, getWorkItemsForRoom } from "./config";
 
 const STORAGE_KEY = "estimate_app_state";
 const PROJECTS_STORAGE_KEY = "estimate_projects";
@@ -201,14 +201,17 @@ export function copyRoomWorkItems(state: AppState, sourceRoomKey: string, target
   if (!targetRoom || sourceItems.length === 0 || sourceRoomKey === targetRoomKey) return state;
 
   const targetRoomLabel = targetRoom.label;
+  const targetDefinitions = getWorkItemsForRoom(targetRoomKey, targetRoom.roomType);
+  const targetId = (id: string, title: string) => {
+    const replaced = id.startsWith(`${sourceRoomKey}_`)
+      ? `${targetRoomKey}_${id.slice(sourceRoomKey.length + 1)}` : id;
+    return (targetDefinitions.find((definition) => definition.id === replaced)
+      ?? targetDefinitions.find((definition) => definition.title === title))?.id ?? replaced;
+  };
   const copiedItems = sourceItems.map((item, index) => ({
     ...structuredClone(item),
-    workItemId: item.workItemId.startsWith(`${sourceRoomKey}_`)
-      ? `${targetRoomKey}_${item.workItemId.slice(sourceRoomKey.length + 1)}`
-      : item.workItemId,
-    baseWorkItemId: item.baseWorkItemId?.startsWith(`${sourceRoomKey}_`)
-      ? `${targetRoomKey}_${item.baseWorkItemId.slice(sourceRoomKey.length + 1)}`
-      : item.baseWorkItemId,
+    workItemId: targetId(item.baseWorkItemId || item.workItemId, item.title),
+    baseWorkItemId: targetId(item.baseWorkItemId || item.workItemId, item.title),
     roomKey: targetRoom.roomKey,
     roomLabel: targetRoomLabel,
     instanceId: `${item.baseWorkItemId || item.workItemId}-${targetRoom.roomKey}-${Date.now()}-${index}-${Math.random().toString(36).substr(2, 9)}`,

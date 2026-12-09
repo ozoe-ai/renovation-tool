@@ -28,8 +28,8 @@ function btn(active: boolean, disabled = false) {
     return "px-4 py-2 rounded-lg text-sm font-medium border border-input text-muted-foreground/40 cursor-not-allowed bg-muted/30";
   return `px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
     active
-      ? "bg-primary text-primary-foreground"
-      : "border border-input text-foreground hover:bg-accent"
+      ? "bg-[#DCEEFF] text-foreground"
+      : "border border-input text-foreground hover:bg-[#EAF4FC]"
   }`;
 }
 

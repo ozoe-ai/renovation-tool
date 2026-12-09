@@ -1923,7 +1923,7 @@ export function WorkDetailScreen() {
                   type="button"
                   onClick={() => setKamachiSize(kamachiSize === size ? "" : size)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    kamachiSize === size ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                    kamachiSize === size ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {size}
@@ -2035,10 +2035,10 @@ export function WorkDetailScreen() {
         disabled={isDisabled}
         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
           isSelected
-            ? "bg-primary text-primary-foreground"
+            ? "bg-[#DCEEFF] text-foreground"
             : isDisabled
               ? "border border-input text-muted-foreground bg-muted cursor-not-allowed"
-              : "border border-input text-foreground hover:bg-accent"
+              : "border border-input text-foreground hover:bg-[#EAF4FC]"
         }`}
       >
         {optionImage && (
@@ -2106,8 +2106,8 @@ export function WorkDetailScreen() {
                     onClick={() => setStorageWidth(storageWidth === size ? "" : size)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       storageWidth === size
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {size}
@@ -2124,8 +2124,8 @@ export function WorkDetailScreen() {
                     onClick={() => setStorageDepth(storageDepth === depth ? "" : depth)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       storageDepth === depth
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {depth}
@@ -2144,8 +2144,8 @@ export function WorkDetailScreen() {
                   }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex flex-col items-center ${
                     storageShape === "コの字"
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <img
@@ -2165,8 +2165,8 @@ export function WorkDetailScreen() {
                   }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex flex-col items-center ${
                     storageShape === "二の字"
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <img
@@ -2184,8 +2184,8 @@ export function WorkDetailScreen() {
                   }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex flex-col items-center ${
                     storageShape === "下台のみ"
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <img
@@ -2203,8 +2203,8 @@ export function WorkDetailScreen() {
                   }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex flex-col items-center ${
                     storageShape === "トール"
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <img
@@ -2229,8 +2229,8 @@ export function WorkDetailScreen() {
                       onClick={() => setStorageMirror(storageMirror === mirror ? "" : mirror)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         storageMirror === mirror
-                          ? "bg-primary text-primary-foreground"
-                          : "border border-input text-foreground hover:bg-accent"
+                          ? "bg-[#DCEEFF] text-foreground"
+                          : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {mirror}
@@ -2379,10 +2379,10 @@ export function WorkDetailScreen() {
                       disabled={isDisabled}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         roukaStorageFrame === frame
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-[#DCEEFF] text-foreground"
                           : isDisabled
                             ? "border border-input text-muted-foreground bg-muted cursor-not-allowed"
-                            : "border border-input text-foreground hover:bg-accent"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {frame}
@@ -2410,8 +2410,8 @@ export function WorkDetailScreen() {
                         }}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           roukaStorageOredoW === w
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-input text-foreground hover:bg-accent"
+                            ? "bg-[#DCEEFF] text-foreground"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                         }`}
                       >
                         {w}
@@ -2428,8 +2428,8 @@ export function WorkDetailScreen() {
                         onClick={() => setRoukaStorageOredoH(roukaStorageOredoH === h ? "" : h)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           roukaStorageOredoH === h
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-input text-foreground hover:bg-accent"
+                            ? "bg-[#DCEEFF] text-foreground"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                         }`}
                       >
                         {h}
@@ -2452,8 +2452,8 @@ export function WorkDetailScreen() {
                         onClick={() => setRoukaStorageRyobirakiW(roukaStorageRyobirakiW === w ? "" : w)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           roukaStorageRyobirakiW === w
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-input text-foreground hover:bg-accent"
+                            ? "bg-[#DCEEFF] text-foreground"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                         }`}
                       >
                         {w}
@@ -2470,8 +2470,8 @@ export function WorkDetailScreen() {
                         onClick={() => setRoukaStorageRyobirakiH(roukaStorageRyobirakiH === h ? "" : h)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           roukaStorageRyobirakiH === h
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-input text-foreground hover:bg-accent"
+                            ? "bg-[#DCEEFF] text-foreground"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                         }`}
                       >
                         {h}
@@ -2504,8 +2504,8 @@ export function WorkDetailScreen() {
                     onClick={() => setRoukaStorageInsideKadodanaFixMethod(roukaStorageInsideKadodanaFixMethod === method ? "" : method)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       roukaStorageInsideKadodanaFixMethod === method
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {method}
@@ -2523,8 +2523,8 @@ export function WorkDetailScreen() {
                     onClick={() => setRoukaStorageInsideKadodanaColor(roukaStorageInsideKadodanaColor === color ? "" : color)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       roukaStorageInsideKadodanaColor === color
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {color}
@@ -2554,8 +2554,8 @@ export function WorkDetailScreen() {
                     onClick={() => setRoukaStorageInsideKadodanaD(roukaStorageInsideKadodanaD === d ? "" : d)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       roukaStorageInsideKadodanaD === d
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {d}
@@ -2580,8 +2580,8 @@ export function WorkDetailScreen() {
                     onClick={() => setRoukaStorageInsideKadodanaSteps(roukaStorageInsideKadodanaSteps === step ? undefined : step)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       roukaStorageInsideKadodanaSteps === step
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {step}
@@ -2612,8 +2612,8 @@ export function WorkDetailScreen() {
                     onClick={() => setRoukaStorageInsideMakuradanaW(roukaStorageInsideMakuradanaW === w ? "" : w)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       roukaStorageInsideMakuradanaW === w
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {w}
@@ -2644,8 +2644,8 @@ export function WorkDetailScreen() {
                     onClick={() => setRoukaStorageInsideChuudanW(roukaStorageInsideChuudanW === w ? "" : w)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       roukaStorageInsideChuudanW === w
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {w}
@@ -2789,8 +2789,8 @@ export function WorkDetailScreen() {
                   onClick={() => setDishwasherExistK(dishwasherExistK === k ? "" : k)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     dishwasherExistK === k
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {k}
@@ -2811,8 +2811,8 @@ export function WorkDetailScreen() {
                   onClick={() => setWorktopDrawerType(worktopDrawerType === type ? "" : type)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     worktopDrawerType === type
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {type}
@@ -2834,8 +2834,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuIriguchiW(yoshitsuIriguchiW === w ? "" : w)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuIriguchiW === w
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {w}
@@ -2852,8 +2852,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuIriguchiD(yoshitsuIriguchiD === d ? "" : d)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuIriguchiD === d
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {d}
@@ -2873,8 +2873,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuIriguchiSpec(yoshitsuIriguchiSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuIriguchiSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -2914,8 +2914,8 @@ export function WorkDetailScreen() {
                   onClick={() => setYoshitsuAmidoColor(yoshitsuAmidoColor === c ? "" : c)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     yoshitsuAmidoColor === c
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {c}
@@ -2941,8 +2941,8 @@ export function WorkDetailScreen() {
                     }}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       lightCount === count
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {count}灯
@@ -2974,8 +2974,8 @@ export function WorkDetailScreen() {
                       onClick={() => setLightDiameter(lightDiameter === diameter ? undefined : diameter)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         lightDiameter === diameter
-                          ? "bg-primary text-primary-foreground"
-                          : "border border-input text-foreground hover:bg-accent"
+                          ? "bg-[#DCEEFF] text-foreground"
+                          : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {diameter}
@@ -2996,8 +2996,8 @@ export function WorkDetailScreen() {
                         onClick={() => setLightBodyColor(lightBodyColor === color ? "" : color)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           lightBodyColor === color
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-input text-foreground hover:bg-accent"
+                            ? "bg-[#DCEEFF] text-foreground"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                         }`}
                       >
                         {color}
@@ -3028,8 +3028,8 @@ export function WorkDetailScreen() {
                         onClick={() => setLightColor(lightColor === color ? "" : color)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           lightColor === color
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-input text-foreground hover:bg-accent"
+                            ? "bg-[#DCEEFF] text-foreground"
+                            : "border border-input text-foreground hover:bg-[#EAF4FC]"
                         }`}
                       >
                         {color}
@@ -3071,8 +3071,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLightBodyColor(lightBodyColor === color ? "" : color)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       lightBodyColor === color
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {color}
@@ -3103,8 +3103,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLightColor(lightColor === color ? "" : color)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       lightColor === color
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {color}
@@ -3159,8 +3159,8 @@ export function WorkDetailScreen() {
                     }}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       intercomAutoLock === value
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {value}
@@ -3179,8 +3179,8 @@ export function WorkDetailScreen() {
                       onClick={() => setIntercomDetail(intercomDetail === value ? "" : value)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         intercomDetail === value
-                          ? "bg-primary text-primary-foreground"
-                          : "border border-input text-foreground hover:bg-accent"
+                          ? "bg-[#DCEEFF] text-foreground"
+                          : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {value}
@@ -3210,7 +3210,7 @@ export function WorkDetailScreen() {
                   onClick={() => setConcentSwitchTypes((prev) => prev.includes(opt.value) ? prev.filter((value) => value !== opt.value) : [...prev, opt.value])}
                   aria-pressed={concentSwitchTypes.includes(opt.value)}
                   className={`rounded-lg border p-3 text-center space-y-2 transition-colors ${
-                    concentSwitchTypes.includes(opt.value) ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+                    concentSwitchTypes.includes(opt.value) ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <img src={CONCENT_SWITCH_IMAGES[opt.value]} alt={opt.label} className="h-28 w-full object-contain rounded-md bg-muted" />
@@ -3260,8 +3260,8 @@ export function WorkDetailScreen() {
                     onClick={() => setHanbantaiIseten(hanbantaiIseten === opt ? "" : opt)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       hanbantaiIseten === opt
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {opt}
@@ -3278,8 +3278,8 @@ export function WorkDetailScreen() {
                     onClick={() => setHanbantaiAmpere(hanbantaiAmpere === opt ? "" : opt)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       hanbantaiAmpere === opt
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {opt}
@@ -3296,8 +3296,8 @@ export function WorkDetailScreen() {
                     onClick={() => setHanbantaiCircuits(hanbantaiCircuits === opt ? "" : opt)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       hanbantaiCircuits === opt
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {opt === "custom" ? "手入力" : opt}
@@ -3340,7 +3340,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setWashitsuTatami(washitsuTatami === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      washitsuTatami === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      washitsuTatami === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -3357,7 +3357,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setWashitsuTatamiBeri(washitsuTatamiBeri === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      washitsuTatamiBeri === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      washitsuTatamiBeri === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -3387,7 +3387,7 @@ export function WorkDetailScreen() {
                             setWashitsuFusumaCount("");
                           }}
                           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                            active ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                            active ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                           }`}
                         >
                           {v}
@@ -3420,7 +3420,7 @@ export function WorkDetailScreen() {
                             setWashitsuShojiCount("");
                           }}
                           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                            active ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                            active ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                           }`}
                         >
                           {v}
@@ -3444,7 +3444,7 @@ export function WorkDetailScreen() {
                   type="button"
                   onClick={() => setWashitsuMawabuchiDetail(washitsuMawabuchiDetail === v ? "" : v)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    washitsuMawabuchiDetail === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                    washitsuMawabuchiDetail === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {v}
@@ -3471,7 +3471,7 @@ export function WorkDetailScreen() {
                   type="button"
                   onClick={() => setWashitsuLightNoSwitchOption(washitsuLightNoSwitchOption === v ? "" : v)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    washitsuLightNoSwitchOption === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                    washitsuLightNoSwitchOption === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {v}
@@ -3496,7 +3496,7 @@ export function WorkDetailScreen() {
                   type="button"
                   onClick={() => setKaidanLightRosette(!kaidanLightRosette)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    kaidanLightRosette ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                    kaidanLightRosette ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   ローゼット交換
@@ -3507,7 +3507,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setKaidanLightDlType(kaidanLightDlType === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      kaidanLightDlType === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      kaidanLightDlType === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v === "dl_change" ? "DL交換" : "DL新規"}
@@ -3524,7 +3524,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setKaidanLightIndirect(kaidanLightIndirect === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      kaidanLightIndirect === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      kaidanLightIndirect === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -3573,8 +3573,8 @@ export function WorkDetailScreen() {
                   onClick={() => setWashitsuShojiRailFinish(washitsuShojiRailFinish === f ? "" : f)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     washitsuShojiRailFinish === f
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {f}
@@ -3596,8 +3596,8 @@ export function WorkDetailScreen() {
                     onClick={() => setWashitsuCeilingType(washitsuCeilingType === t ? "" : t)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       washitsuCeilingType === t
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {t}
@@ -3639,8 +3639,8 @@ export function WorkDetailScreen() {
                     onClick={() => setWashitsuLightColor(washitsuLightColor === c ? "" : c)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       washitsuLightColor === c
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {c}
@@ -3702,7 +3702,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setUbBodySize(ubBodySize === s ? "" : s)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      ubBodySize === s ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      ubBodySize === s ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {s}
@@ -3745,8 +3745,8 @@ export function WorkDetailScreen() {
                   onClick={() => setUbVentSpec(ubVentSpec === e ? "" : e)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     ubVentSpec === e
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {e}
@@ -3767,7 +3767,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setUbExistingHotwater(ubExistingHotwater === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      ubExistingHotwater === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      ubExistingHotwater === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -3784,7 +3784,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setUbAfterHotwater(ubAfterHotwater === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      ubAfterHotwater === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      ubAfterHotwater === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -3806,8 +3806,8 @@ export function WorkDetailScreen() {
                   onClick={() => setUbDryerEnergyType(ubDryerEnergyType === e ? "" : e)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     ubDryerEnergyType === e
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {e}
@@ -3829,7 +3829,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setSenmenBodySize(senmenBodySize === s ? "" : s)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      senmenBodySize === s ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      senmenBodySize === s ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {s}
@@ -3866,7 +3866,7 @@ export function WorkDetailScreen() {
                   type="button"
                   onClick={() => setSenmenWashingPanSize(senmenWashingPanSize === s ? "" : s)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    senmenWashingPanSize === s ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                    senmenWashingPanSize === s ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {s}
@@ -3917,8 +3917,8 @@ export function WorkDetailScreen() {
                     onClick={() => setSenmenIriguchiW(senmenIriguchiW === w ? "" : w)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       senmenIriguchiW === w
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {w}
@@ -3935,8 +3935,8 @@ export function WorkDetailScreen() {
                     onClick={() => setSenmenIriguchiD(senmenIriguchiD === d ? "" : d)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       senmenIriguchiD === d
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {d}
@@ -3956,8 +3956,8 @@ export function WorkDetailScreen() {
                     onClick={() => setSenmenIriguchiSpec(senmenIriguchiSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       senmenIriguchiSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -4005,7 +4005,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setToiletDrainage(toiletDrainage === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      toiletDrainage === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      toiletDrainage === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -4023,7 +4023,7 @@ export function WorkDetailScreen() {
                       type="button"
                       onClick={() => setToiletFloorDrainMm(toiletFloorDrainMm === v ? "" : v)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        toiletFloorDrainMm === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                        toiletFloorDrainMm === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {v}
@@ -4052,7 +4052,7 @@ export function WorkDetailScreen() {
                       type="button"
                       onClick={() => setToiletWallDrainMm(toiletWallDrainMm === v ? "" : v)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        toiletWallDrainMm === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                        toiletWallDrainMm === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {v}
@@ -4112,8 +4112,8 @@ export function WorkDetailScreen() {
                     onClick={() => setToiletIriguchiW(toiletIriguchiW === w ? "" : w)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       toiletIriguchiW === w
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {w}
@@ -4130,8 +4130,8 @@ export function WorkDetailScreen() {
                     onClick={() => setToiletIriguchiD(toiletIriguchiD === d ? "" : d)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       toiletIriguchiD === d
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {d}
@@ -4151,8 +4151,8 @@ export function WorkDetailScreen() {
                     onClick={() => setToiletIriguchiSpec(toiletIriguchiSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       toiletIriguchiSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -4200,7 +4200,7 @@ export function WorkDetailScreen() {
                         }
                       }}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        selected ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                        selected ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {option.label}
@@ -4275,7 +4275,7 @@ export function WorkDetailScreen() {
                     type="button"
                     onClick={() => setToiletPaperHolderType(toiletPaperHolderType === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      toiletPaperHolderType === v ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+                      toiletPaperHolderType === v ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -4297,7 +4297,7 @@ export function WorkDetailScreen() {
                         setUnitPrice(TOILET_PAPER_HOLDER_SINGLE_PRICES[index]);
                       }}
                       className={`w-full border rounded-lg p-4 text-center transition-colors ${
-                        toiletPaperHolderSinglePhotos[index] ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+                        toiletPaperHolderSinglePhotos[index] ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
                       }`}
                     >
                       <img
@@ -4322,7 +4322,7 @@ export function WorkDetailScreen() {
                       setUnitPrice(TOILET_PAPER_HOLDER_DOUBLE_PRICE);
                     }}
                     className={`w-full border rounded-lg p-4 text-center transition-colors ${
-                      toiletPaperHolderDoublePhoto ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+                      toiletPaperHolderDoublePhoto ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
                     }`}
                   >
                     <img src={toiletPaperHolderDoublePhoto || TOILET_PAPER_HOLDER_DOUBLE_IMAGE} alt="2連写真" className="max-h-40 mx-auto rounded" />
@@ -4346,7 +4346,7 @@ export function WorkDetailScreen() {
                       setUnitPrice(TOILET_TOWEL_RING_PRICES[index]);
                     }}
                     className={`w-full border rounded-lg p-4 text-center transition-colors ${
-                      toiletTowelRingPhotos[index] ? "border-primary bg-primary/5" : "border-input hover:bg-accent/50"
+                      toiletTowelRingPhotos[index] ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
                     }`}
                   >
                     <img
@@ -4373,8 +4373,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdIriguchiW(ldIriguchiW === w ? "" : w)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldIriguchiW === w
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {w}
@@ -4391,8 +4391,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdIriguchiD(ldIriguchiD === d ? "" : d)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldIriguchiD === d
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {d}
@@ -4412,8 +4412,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdIriguchiSpec(ldIriguchiSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldIriguchiSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -4487,8 +4487,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdStorageKeepSpec(ldStorageKeepSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldStorageKeepSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {spec}
@@ -4513,8 +4513,8 @@ export function WorkDetailScreen() {
                   onClick={() => setLdAmidoColor(ldAmidoColor === c ? "" : c)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     ldAmidoColor === c
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {c}
@@ -4705,8 +4705,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdkStorageSpec(ldkStorageSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldkStorageSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -4744,8 +4744,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuStorageSpec(yoshitsuStorageSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuStorageSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -4779,8 +4779,8 @@ export function WorkDetailScreen() {
                   onClick={() => setLdkFloorKumi(ldkFloorKumi === v ? "" : v)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     ldkFloorKumi === v
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {v}
@@ -4839,8 +4839,8 @@ export function WorkDetailScreen() {
                   onClick={() => setLdkLightRosette(!ldkLightRosette)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     ldkLightRosette
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   ローゼット交換
@@ -4853,8 +4853,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdkLightDlType(ldkLightDlType === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldkLightDlType === v
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v === "dl_change" ? "DL交換" : "DL新規"}
@@ -4873,8 +4873,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdkLightIndirect(ldkLightIndirect === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldkLightIndirect === v
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -4906,8 +4906,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdkTateguSpec(ldkTateguSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldkTateguSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -4997,8 +4997,8 @@ export function WorkDetailScreen() {
                     onClick={() => setLdkTateguDansa(ldkTateguDansa === o.value ? "" : o.value)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       ldkTateguDansa === o.value
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {o.label}
@@ -5014,8 +5014,8 @@ export function WorkDetailScreen() {
                       onClick={() => setLdkTateguDansaKubun(ldkTateguDansaKubun === v ? "" : v)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         ldkTateguDansaKubun === v
-                          ? "bg-primary text-primary-foreground"
-                          : "border border-input text-foreground hover:bg-accent"
+                          ? "bg-[#DCEEFF] text-foreground"
+                          : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {v}
@@ -5061,8 +5061,8 @@ export function WorkDetailScreen() {
                   onClick={() => setYoshitsuFloorKumi(yoshitsuFloorKumi === v ? "" : v)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     yoshitsuFloorKumi === v
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {v}
@@ -5083,8 +5083,8 @@ export function WorkDetailScreen() {
                   onClick={() => setWashitsuYoshitsuTatamithickness(washitsuYoshitsuTatamithickness === v ? "" : v)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     washitsuYoshitsuTatamithickness === v
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   {v}
@@ -5146,8 +5146,8 @@ export function WorkDetailScreen() {
                   onClick={() => setYoshitsuLightRosette(!yoshitsuLightRosette)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     yoshitsuLightRosette
-                      ? "bg-primary text-primary-foreground"
-                      : "border border-input text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "border border-input text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   ローゼット交換
@@ -5160,8 +5160,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuLightDlType(yoshitsuLightDlType === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuLightDlType === v
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v === "dl_change" ? "DL交換" : "DL新規"}
@@ -5179,8 +5179,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuLightIndirect(yoshitsuLightIndirect === v ? "" : v)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuLightIndirect === v
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {v}
@@ -5212,8 +5212,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuTateguSpec(yoshitsuTateguSpec === spec ? "" : spec)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuTateguSpec === spec
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   />
                 ))}
@@ -5303,8 +5303,8 @@ export function WorkDetailScreen() {
                     onClick={() => setYoshitsuTateguDansa(yoshitsuTateguDansa === o.value ? "" : o.value)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       yoshitsuTateguDansa === o.value
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {o.label}
@@ -5320,8 +5320,8 @@ export function WorkDetailScreen() {
                       onClick={() => setYoshitsuTateguDansaKubun(yoshitsuTateguDansaKubun === v ? "" : v)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         yoshitsuTateguDansaKubun === v
-                          ? "bg-primary text-primary-foreground"
-                          : "border border-input text-foreground hover:bg-accent"
+                          ? "bg-[#DCEEFF] text-foreground"
+                          : "border border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       {v}
@@ -5410,8 +5410,8 @@ export function WorkDetailScreen() {
                     onClick={() => setCrossScope(scope)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       crossScope === scope
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-input text-foreground hover:bg-accent"
+                        ? "bg-[#DCEEFF] text-foreground"
+                        : "border border-input text-foreground hover:bg-[#EAF4FC]"
                     }`}
                   >
                     {scope}
@@ -5439,7 +5439,7 @@ export function WorkDetailScreen() {
                       className={`text-left px-3 py-2 rounded-lg text-sm font-medium border transition-colors ${
                         checked
                           ? "bg-primary text-primary-foreground border-primary"
-                          : "border-input text-foreground hover:bg-accent"
+                          : "border-input text-foreground hover:bg-[#EAF4FC]"
                       }`}
                     >
                       <span className="mr-2">{checked ? "☑" : "☐"}</span>

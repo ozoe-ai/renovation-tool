@@ -151,14 +151,14 @@ export function RoomWorkScreen() {
                   onClick={() => selectRoom(room.roomKey)}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground hover:bg-accent"
+                      ? "bg-[#DCEEFF] text-foreground"
+                      : "text-foreground hover:bg-[#EAF4FC]"
                   }`}
                 >
                   <span className="flex-1 text-left">{normalizeRoomLabel(room.label)}</span>
                   {roomSelectedCount > 0 && (
                     <span className={`text-xs rounded-full px-1.5 py-0.5 ${
-                      isActive ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"
+                      isActive ? "bg-white/20 text-foreground" : "bg-muted text-muted-foreground"
                     }`}>
                       {roomSelectedCount}
                     </span>
@@ -196,8 +196,8 @@ export function RoomWorkScreen() {
                     onClick={() => instance ? handleSelectWorkItem(instance) : handleCreateNewItem(masterItem.id)}
                     className={`w-full flex items-center justify-between p-3 rounded-lg border text-left cursor-pointer transition-colors ${
                       count > 0
-                        ? "border-primary/40 bg-primary/5"
-                        : "border-border hover:border-primary/30 hover:bg-accent/50"
+                        ? "border-primary/40 bg-[#DCEEFF]"
+                        : "border-border hover:border-primary/30 hover:bg-[#EAF4FC]"
                     }`}
                   >
                     <div className="flex-1 min-w-0">

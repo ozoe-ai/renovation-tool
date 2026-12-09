@@ -126,7 +126,7 @@ function ToggleButton({
       type="button"
       onClick={onClick}
       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-        active ? "bg-primary text-primary-foreground" : "border border-input text-foreground hover:bg-accent"
+        active ? "bg-[#DCEEFF] text-foreground" : "border border-input text-foreground hover:bg-[#EAF4FC]"
       }`}
     >
       {children}
@@ -187,7 +187,7 @@ function TableWrap({ children }: { children: React.ReactNode }) {
 }
 
 function rowClass(active: boolean) {
-  return `cursor-pointer select-none transition-colors ${active ? "bg-primary/15 outline outline-2 outline-primary outline-offset-[-2px]" : "hover:bg-accent"}`;
+  return `cursor-pointer select-none transition-colors ${active ? "bg-[#DCEEFF] outline outline-2 outline-primary outline-offset-[-2px]" : "hover:bg-[#EAF4FC]"}`;
 }
 
 function selectOnKey(event: React.KeyboardEvent<HTMLTableRowElement>, onSelect: () => void) {
