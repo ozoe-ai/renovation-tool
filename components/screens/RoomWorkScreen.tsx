@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useApp } from "@/lib/WizardContext";
-import { getWorkItemsForRoom } from "@/lib/config";
+import { getWorkItemsForRoom, resolveRoomWorkItem } from "@/lib/config";
 import { SelectedWorkItem } from "@/lib/types";
 import { formatItemSelectionSummary, normalizeRoomLabel } from "@/lib/item-display";
 import { ChevronRight } from "lucide-react";
@@ -22,17 +22,17 @@ export function RoomWorkScreen() {
   const selectedItems = selectedRoom ? getItemsForRoom(selectedRoom.roomKey) : [];
 
   // Get all instances for a master item id
-  // Matches both new items (baseWorkItemId === itemId) and legacy items (workItemId === itemId, no instanceId)
+  // Resolve legacy copies against the owning room just like copying and restoring saved data.
   const getInstancesForItem = (itemId: string): SelectedWorkItem[] => {
     return selectedItems.filter((i) => {
-      if (i.baseWorkItemId) return i.baseWorkItemId === itemId;
-      return i.workItemId === itemId;
+      return selectedRoom && resolveRoomWorkItem(selectedRoom.roomKey, selectedRoom.roomType, i)?.id === itemId;
     });
   };
 
   // Open existing item for editing
   const handleSelectWorkItem = (item: SelectedWorkItem) => {
-    setEditingWorkItem(item);
+    const definition = selectedRoom && resolveRoomWorkItem(selectedRoom.roomKey, selectedRoom.roomType, item);
+    setEditingWorkItem(definition ? { ...item, workItemId: definition.id, baseWorkItemId: definition.id } : item);
     setStep(4);
   };
 

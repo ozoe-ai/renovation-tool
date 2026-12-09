@@ -183,6 +183,25 @@ export const getWorkItemsForRoom = (roomKey: string, roomType: string): WorkItem
     .map((item) => ({ ...item, id: `${roomKey}_${item.id}` }));
 };
 
+// Older room copies can retain the source room's master ID (especially baseWorkItemId).
+// Resolve against the owning room, using the concrete item ID before its legacy base ID.
+export function resolveRoomWorkItem(
+  roomKey: string, roomType: string,
+  item: { workItemId: string; baseWorkItemId?: string; title: string }
+): WorkItemDef | undefined {
+  const definitions = getWorkItemsForRoom(roomKey, roomType);
+  for (const id of [item.workItemId, item.baseWorkItemId]) {
+    if (!id) continue;
+    const match = definitions.find((definition) => {
+      const masterId = definition.id.slice(roomKey.length + 1);
+      return id === definition.id || id === masterId || id.endsWith(`_${masterId}`);
+    });
+    if (match) return match;
+  }
+  const title = item.title.replace(/[①-⑳]$|\(\d+\)$/, "");
+  return definitions.find((definition) => definition.title === title);
+}
+
 export function generateStairLabels(numStairs: number): string[] {
   return Array.from({ length: numStairs }, (_, index) => `${index + 1}階-${index + 2}階`);
 }

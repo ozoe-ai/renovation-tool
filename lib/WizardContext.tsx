@@ -154,9 +154,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setProjects([]);
         setStaff([]);
         setPendingIds(Object.keys(cache.pending));
-        setState(uid && showProjectsAfterLogin.current
+        setState(store.normalizeRoomWorkItemIds(uid && showProjectsAfterLogin.current
           ? { ...(cache.draft ?? store.initialState()), currentStep: store.PROJECT_LIST_STEP }
-          : cache.draft ?? store.initialState());
+          : cache.draft ?? store.initialState()));
         if (cache.draft?.activeProjectId) {
           const queued = cache.pending[cache.draft.activeProjectId];
           baseRef.current = "draftBaseUpdatedAt" in cache ? cache.draftBaseUpdatedAt ?? null : queued ? queued.baseUpdatedAt
@@ -194,9 +194,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setProjects(overlayPending(cache));
       setStaff(cache.staff);
       setPendingIds(Object.keys(cache.pending));
-      setState(showProjectsAfterLogin.current
+      setState(store.normalizeRoomWorkItemIds(showProjectsAfterLogin.current
         ? { ...(cache.draft ?? store.initialState()), currentStep: store.PROJECT_LIST_STEP }
-        : cache.draft ?? store.initialState());
+        : cache.draft ?? store.initialState()));
       showProjectsAfterLogin.current = false;
       const id = cache.draft?.activeProjectId;
       baseRef.current = "draftBaseUpdatedAt" in cache ? cache.draftBaseUpdatedAt ?? null
@@ -422,7 +422,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!project) return;
     const pending = cacheRef.current.pending[projectId];
     baseRef.current = pending ? pending.baseUpdatedAt : project.updatedAt;
-    setState({ ...store.newEstimateState(), ...project.state, activeProjectId: project.id, activeProjectStatus: project.status, activeBottomTab: null, editingWorkItem: null });
+    setState(store.normalizeRoomWorkItemIds({ ...store.newEstimateState(), ...project.state, activeProjectId: project.id, activeProjectStatus: project.status, activeBottomTab: null, editingWorkItem: null }));
   }, []);
 
   const startNewProject = useCallback(() => {

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useMemo } from "react";
 import { useApp } from "@/lib/WizardContext";
-import { getWorkItemsForRoom, getRoomTypeDef } from "@/lib/config";
+import { resolveRoomWorkItem, getRoomTypeDef } from "@/lib/config";
 import { TateguAccessoryControls, TateguDetail } from "./TateguDetail";
 import { StorageDetail } from "./StorageDetail";
 import { StorageInsideSection, type StorageInsideState } from "./StorageInsideSection";
@@ -233,8 +233,7 @@ export function WorkDetailScreen() {
 
   // Find the master definition to get options
   const room = state.generatedRooms.find((r) => r.roomKey === item?.roomKey);
-  const masterItems = room ? getWorkItemsForRoom(room.roomKey, room.roomType) : [];
-  const masterDef = masterItems.find((m) => m.id === item?.workItemId);
+  const masterDef = item && room ? resolveRoomWorkItem(room.roomKey, room.roomType, item) : undefined;
 
   const [selectedOption, setSelectedOption] = useState(item?.selectedOption ?? "");
   const [selectedOptionLabel, setSelectedOptionLabel] = useState(item?.selectedOptionLabel ?? "");

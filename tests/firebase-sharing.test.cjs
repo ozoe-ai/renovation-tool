@@ -339,7 +339,7 @@ test('new projects use the logged-in staff member, follow account switches, and 
       useState: initial => { const i = index++; if (!(i in values)) values[i] = initial; setters[i] = v => { values[i] = typeof v === 'function' ? v(values[i]) : v; }; return [values[i], setters[i]]; },
       useRef: initial => { const i = refIndex++; return refs[i] ??= { current: initial?.pending ? { ...initial, projects: [existing] } : initial }; }
     },
-    './store': { initialState: empty, newEstimateState: empty, isBlankEstimate: () => false, PROJECT_LIST_STEP: 7 },
+    './store': { initialState: empty, newEstimateState: empty, normalizeRoomWorkItemIds: state => state, isBlankEstimate: () => false, PROJECT_LIST_STEP: 7 },
     './project-repository': {}, './firebase-client': {},
     './login-assignee': load('lib/login-assignee.ts'),
     './shared-project-cache': { overlayPending: cache => cache.projects }
