@@ -63,6 +63,7 @@ function writeToOriginalTemplate_(sheet, customerName, honorific, projectName, g
   var j;
   var group;
   var item;
+  var formattedRows = [];
 
   sheet.getRange('A3').setValue(customerName);
   sheet.getRange('B3').setValue(honorific);
@@ -87,6 +88,7 @@ function writeToOriginalTemplate_(sheet, customerName, honorific, projectName, g
       copyTemplateRowFormat_(sheet, 10, row);
 
       var displayText = itemName_(item);
+      if (item.quoteFormatted) formattedRows.push(row);
 
 sheet.getRange(row, 1).setValue(displayText);
 sheet.getRange(row, 1).setWrap(true);
@@ -101,8 +103,13 @@ if (displayText.indexOf("\n") >= 0) {
 setNoteTextRed_(sheet.getRange(row, 1));
       sheet.getRange(row, 2).setValue(optionalNumber_(item, ['qty', 'quantity', 'count']));
       sheet.getRange(row, 3).setValue(optionalText_(item, ['unit']));
-      sheet.getRange(row, 4).setValue(optionalNumber_(item, ['unitPrice', 'price']));
-      sheet.getRange(row, 5).setFormula('=B' + row + '*D' + row);
+      if (item.quoteUnpriced) {
+        sheet.getRange(row, 4).clearContent();
+        sheet.getRange(row, 5).setFormula('=IF(D' + row + '="","",B' + row + '*D' + row + ')');
+      } else {
+        sheet.getRange(row, 4).setValue(optionalNumber_(item, ['unitPrice', 'price']));
+        sheet.getRange(row, 5).setFormula('=B' + row + '*D' + row);
+      }
       sheet.getRange(row, 6).setValue(optionalNumber_(item, ['cost', 'costPrice']));
       sheet.getRange(row, 7).setValue(optionalText_(item, ['vendor', 'supplier', 'contractor']));
 
@@ -120,6 +127,10 @@ setNoteTextRed_(sheet.getRange(row, 1));
   totalRow = writeRemarksAndTotals_(sheet, row, itemStartRow, itemLastRow, discount);
 
   applyOriginalStyleRules_(sheet, totalRow);
+  formattedRows.forEach(function (formattedRow) {
+    sheet.getRange(formattedRow, 1).setWrap(true);
+    sheet.autoResizeRows(formattedRow, 1);
+  });
   if (memoEndRow > memoStartRow) {
     sheet.getRange(memoStartRow, 1, memoEndRow - memoStartRow, 1).setWrap(true);
   }

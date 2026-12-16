@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 ﻿import { NextRequest, NextResponse } from "next/server";
 import type { AppState } from "@/lib/types";
+import { buildQuoteOutputItems } from "@/lib/quote-output";
 
 export const runtime = "nodejs";
 
@@ -22,6 +23,16 @@ type GasItemPayload = Record<string, unknown> & {
 };
 
 const FIELD_LABELS: Record<string, string> = {
+  lightCount: "灯数", kitchenRelocation: "移設", senmenHeightMm: "取付高さ（mm）",
+  kitchenBodyWidth: "幅 W（mm）", senmenBodyW: "幅 W（mm）", toiletBodyW: "幅 W（mm）",
+  kyutoukiHinban: "品番", washitsuYoushitsuTatamiMm: "畳厚み（mm）", washitsuYoshitsuTatamithickness: "畳厚み（mm）",
+  washitsuTatami: "畳サイズ", washitsuTatamiBeri: "畳縁", washitsuFusumaSize: "襖サイズ", washitsuFusumaCount: "襖枚数",
+  washitsuShojiSize: "障子サイズ", washitsuShojiCount: "障子枚数", washitsuShojiRailFinish: "障子レール仕上げ",
+  washitsuCeilingType: "天井仕様", washitsuLightDl: "DL灯数", washitsuLightColor: "照明色",
+  ubVentSpec: "換気設備", ubExistingHotwater: "既存給湯方法", ubAfterHotwater: "交換後給湯方法",
+  ubDryerEnergyType: "浴室乾燥機熱源", ubKizonsetsubiEnergyType: "換気設備熱源",
+  senmenWashingPanSize: "洗濯パンサイズ", senmenWashingPanSizeCustom: "洗濯パン寸法（mm）",
+  concentSwitchType: "プレート種類", hanbantaiIseten: "移設", hanbantaiAmpere: "アンペア数", hanbantaiCircuits: "回路数",
   selectedOption: "仕様",
   selectedOptionLabel: "仕様",
   storageWidth: "サイズ",
@@ -99,6 +110,8 @@ const ROOM_VALUE_LABELS: Record<string, string> = {
 };
 
 const VALUE_LABELS: Record<string, string> = {
+  sheet: "シート", paint: "塗装", wood: "木巾木", soft: "ソフト巾木", cf: "CF上貼", ft: "フロアタイル上貼", flooring: "フローリング貼替",
+  rosette: "ローゼット交換", arm: "アームストッパー", none: "なし", custom: "手入力",
   keep: "既存残し",
   change: "交換",
   meister: "マイスターコーティング",
@@ -157,7 +170,6 @@ const EXCLUDED_SELECTION_FIELDS = new Set([
 
 const CALCULATION_FIELD_PATTERNS = [
   "estimated",
-  "meter",
   "manualqty",
   "qtyoverridden",
   "quantity",
@@ -175,15 +187,13 @@ function isSelectionField(key: string, value: unknown) {
   if (lower.includes("photo") || lower.includes("image") || lower.includes("photos")) return false;
   if (lower.includes("price") || lower.includes("subtotal")) return false;
   if (value === undefined || value === null || value === "") return false;
-  if (typeof value === "number" && !Number.isInteger(value)) return false;
-  if (typeof value === "string" && /^-?\d+\.\d+$/.test(value.trim())) return false;
   if (typeof value === "object") return false;
   if (typeof value === "boolean") return value;
   return true;
 }
 
 function selectionValue(value: unknown) {
-  if (typeof value === "boolean") return value ? "有" : "";
+  if (typeof value === "boolean") return value ? "有" : "無";
   return translateSelectionValue(String(value));
 }
 
@@ -219,29 +229,46 @@ function buildSelections(item: AppState["selectedWorkItems"][number]) {
   const selections: GasSelection[] = [];
   const usedValues = new Set<string>();
   const translatedOption = translateSelectionValue(item.selectedOption);
-  const primaryOption =
-    translatedOption && translatedOption !== item.selectedOption
-      ? translatedOption
-      : item.selectedOptionLabel || translatedOption;
+  const primaryOption = item.selectedOptionLabel || translatedOption;
 
   if (primaryOption) {
     selections.push({ label: FIELD_LABELS.selectedOption, value: primaryOption });
-    usedValues.add(primaryOption);
+    usedValues.add(`${FIELD_LABELS.selectedOption}:${primaryOption}`);
   }
 
   Object.entries(item).forEach(([key, value]) => {
     if (!isSelectionField(key, value)) return;
+    if (key.endsWith("_custom") && String((item as unknown as Record<string,unknown>)[key.slice(0,-7)]) !== "order") return;
     const valueText = selectionValue(value);
-    if (!valueText || usedValues.has(valueText)) return;
-    selections.push({ label: FIELD_LABELS[key] || key, value: valueText });
-    usedValues.add(valueText);
+    const dimension = key.match(/(?:_|)([WHD])(?:_custom)?$/i);
+    const suffixLabels: Record<string,string> = {
+      FloorKumi:"床組", AmidoColor:"網戸色", LightRosette:"ローゼット", LightDlType:"DL仕様", LightIndirect:"間接照明",
+      StorageSpec:"収納仕様", StorageHandle:"収納取手", StorageFixedFrame:"収納枠", StorageKadodana:"可動棚固定方法", StorageTanabashira:"棚柱色",
+      StorageInsideKadodanaSteps:"可動棚段数", StorageInsideKadodanaMethod:"可動棚固定方法", StorageInsideKadodanaRailH:"棚柱高さ", StorageInsideKadodanaRailColor:"棚柱色",
+      StorageInsideSelections:"収納内部仕様", StorageInsideChudanNote:"中段備考", StorageInsideMakuradanaCategory:"枕棚種類", StorageInsideMakuradanaSize:"枕棚サイズ", StorageInsideMakuradanaDimensions:"枕棚寸法",
+      StorageInsideHpCategory:"HP種類", StorageInsideHpLength:"HP長さ", StorageInsideChudanCategory:"中段種類", StorageInsideChudanSize:"中段サイズ", StorageInsideChudanDimensions:"中段寸法",
+      DansaMm:"入口段差（mm）", IriguchiSpec:"入口建具仕様", StorageInsideSteps:"棚段数", StorageInsideDepth:"棚奥行（mm）", StorageInsideWidth:"棚幅（mm）",
+    };
+    const suffix = key.replace(/^(?:yoshitsu|ldk|rouka|ld|senmen|toilet|kaidan|washitsu)/, "");
+    const label = FIELD_LABELS[key] || suffixLabels[suffix] || (dimension ? `${dimension[1].toUpperCase()}（mm）` : "仕様");
+    if (/selectedproduct|selectedmaker/i.test(key)) return;
+    if (!valueText || usedValues.has(`${label}:${valueText}`)) return;
+    selections.push({ label, value: valueText });
+    usedValues.add(`${label}:${valueText}`);
   });
+
+  for (const selection of item.selections || []) {
+    const key = `${selection.label}:${selection.value}`;
+    if (selection.value && !usedValues.has(key)) { selections.push({...selection}); usedValues.add(key); }
+  }
 
   return selections;
 }
 
 function formatSpreadsheetItemName(itemName: string, selections: GasSelection[], note: string) {
-  const parts = [itemName, ...selections.map((selection) => selection.value).filter(Boolean)];
+  const primary = selections.find(selection => selection.label === FIELD_LABELS.selectedOption);
+  const parts = [primary ? `${itemName}（${primary.value}）` : itemName,
+    ...selections.filter(selection => selection !== primary).map(selection => `${selection.label}：${selection.value}`)];
   if (note) parts.push(note);
   const roomListIndex = parts.findIndex(isRoomListValue);
   if (roomListIndex > 0) {
@@ -292,20 +319,20 @@ function normalizeRoomLabel(label: string) {
 }
 
 function calculateTotal(state: AppState) {
-  return state.selectedWorkItems.reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.unitPrice) || 0), 0);
+  return buildQuoteOutputItems(state).reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.unitPrice) || 0), 0);
 }
 
 function buildGasItems(state: AppState) {
   const seen = new Set<string>();
 
-  return state.selectedWorkItems.reduce<GasItemPayload[]>((items, item) => {
+  return buildQuoteOutputItems(state).reduce<GasItemPayload[]>((items, item) => {
     const key = dedupeKey(item);
     if (seen.has(key)) return items;
     seen.add(key);
 
-    const selections = buildSelections(item);
+    const selections = item.quoteTitle ? [] : buildSelections(item);
     const note = formatNote(item.note);
-    const title = formatSpreadsheetItemName(item.title, selections, note);
+    const title = item.quoteTitle ? [item.quoteTitle, note].filter(Boolean).join("\n") : formatSpreadsheetItemName(item.title, selections, note);
 
     items.push({
       ...item,
@@ -316,6 +343,7 @@ function buildGasItems(state: AppState) {
       title,
       name: title,
       selectedOptionLabel: "",
+      quoteFormatted: true,
     });
 
     return items;

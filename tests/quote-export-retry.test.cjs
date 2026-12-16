@@ -5,6 +5,7 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 function load(path, mocks, globals = {}) {
+  mocks = { '@/lib/quote-output': require('./helpers/load-ts.cjs')('lib/quote-output.ts'), ...mocks };
   mocks = { ...(path === 'lib/item-variants.ts' ? {} : { '@/lib/item-variants': load('lib/item-variants.ts', {}) }), "./firebase-production-config.json": require("../lib/firebase-production-config.json"), ...mocks };
   const exports = {};
   const code = ts.transpileModule(fs.readFileSync(path, 'utf8'), {
