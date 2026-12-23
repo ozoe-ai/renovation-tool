@@ -116,10 +116,10 @@ test('copied multiple instances reach the existing quote output payload and GAS 
   }});
   const result = await route.POST({json: async () => copied});
   assert.equal(result.status, 200);
-  assert.equal(sent.items.length, 40);
-  assert.equal(sent.totalAmount, 200000);
+  assert.equal(sent.items.length, 68);
+  assert.equal(sent.totalAmount, 2202500);
   const gas = {}; vm.createContext(gas); vm.runInContext(fs.readFileSync('outputs/Code.gs', 'utf8'), gas);
-  const groups = gas.groupItemsByRoom_(sent.items);
+  const groups = gas.groupItemsByRoom_(sent.items.filter(item => !item.quoteFixed));
   assert.equal(groups.length, 2);
   groups.forEach(group => {
     assert.equal(group.items.length, 20);

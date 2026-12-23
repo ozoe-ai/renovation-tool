@@ -92,12 +92,12 @@ test('photo cards toggle multiple types, save quantities, and restore the detail
   let tree=render();assert.equal(cards(tree).length,3);assert.ok(cards(tree).every(n=>n.props['aria-pressed']));
   cards(tree)[0].props.onClick();tree=render();assert.equal(cards(tree).filter(n=>n.props['aria-pressed']).length,2);
   cards(tree)[0].props.onClick();tree=render();assert.equal(cards(tree).filter(n=>n.props['aria-pressed']).length,3);
-  const quantity=nodes(tree).find(n=>n.type==='input' && n.props.type==='number' && n.props.step==='1');
-  quantity.props.onChange({target:{value:'2'}});tree=render();
+  const increase=nodes(tree).find(n=>n.type==='button' && n.props['aria-label']==='スクエア 数量を増やす');
+  increase.props.onClick();tree=render();
   const buttons=nodes(tree).filter(n=>n.type==='button');
   const save=buttons.find(n=> typeof n.props.onClick==='function' && String(n.props.onClick).includes('addWorkItem'));
   assert.ok(save);save.props.onClick();assert.equal(saved.qty,4);assert.equal(saved.lineSubtotal,2000);
   app.state.editingWorkItem=JSON.parse(JSON.stringify(saved));states=[];tree=render();
   assert.equal(cards(tree).filter(n=>n.props['aria-pressed']).length,3);
-  assert.equal(nodes(tree).find(n=>n.type==='input'&&n.props.step==='1').props.value,2);
+  assert.equal(nodes(tree).find(n=>n.type==='span'&&n.props['aria-label']==='スクエア 数量').props.children,2);
 });

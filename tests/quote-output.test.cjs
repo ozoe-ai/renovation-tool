@@ -15,6 +15,7 @@ function item(kind, extra = {}) {
     selectedOption:'change',selectedOptionLabel:'交換',qty:1,unit:'式',unitPrice:50000,lineSubtotal:50000,...extra};
 }
 const total = rows => rows.reduce((sum,row)=>sum+row.qty*row.unitPrice,0);
+const REFERENCE_TOTAL = 2002500;
 function route() {
   const exports = {}, sent = [];
   vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/api/export-quote/route.ts','utf8'),{
@@ -136,12 +137,12 @@ test('API output has labeled duplicate yes/no values, correct totals and content
   const api=route();
   const generic={...item('door'),workItemId:'custom',baseWorkItemId:'custom',title:'付帯工事',ldkTateguKagi:'no',ldkTateguFloorMikiri:'no',lightDiameter:75.5};
   const body=await api.post([generic]);
-  assert.match(body.items[0].title,/鍵：無/);assert.match(body.items[0].title,/床見切り：無/);assert.match(body.items[0].title,/径：75.5/);
+  assert.match(body.items[1].title,/鍵：無/);assert.match(body.items[1].title,/床見切り：無/);assert.match(body.items[1].title,/径：75.5/);
   const ub=item('ub',{ubSelectedProduct:'ub-lixil-1216-standard',ubBodySize:'1216'});
-  const first=await api.post([ub]),same=await api.post([ub]);assert.equal(first.requestId,same.requestId);assert.equal(first.items.length,5);assert.equal(first.totalAmount,50000);
+  const first=await api.post([ub]),same=await api.post([ub]);assert.equal(first.requestId,same.requestId);assert.equal(first.items.length,33);assert.equal(first.totalAmount,50000+REFERENCE_TOTAL);
   const changed=await api.post([{...ub,ubSelectedProduct:'ub-panasonic-1616-standard',ubBodySize:'1616'}]);
-  assert.notEqual(changed.requestId,first.requestId);assert.match(changed.items[0].title,/オフローラ 1616/);assert.doesNotMatch(changed.items[0].title,/リノビオ|1216/);
-  const keep=await api.post([{...ub,selectedOption:'keep'}]);assert.equal(keep.items.length,1);
+  assert.notEqual(changed.requestId,first.requestId);assert.match(changed.items[1].title,/オフローラ 1616/);assert.doesNotMatch(changed.items[1].title,/リノビオ|1216/);
+  const keep=await api.post([{...ub,selectedOption:'keep'}]);assert.equal(keep.items.length,29);
 });
 
 function gasSheet() {
@@ -181,15 +182,15 @@ test('actual GAS writer places separate rows, leaves unknown prices blank and ke
   const tax=[...cells].find(([k,v])=>k.endsWith(':1')&&v==='消費税')[0].split(':')[0];
   assert.equal(cells.get(`${tax}:5`),`=ROUND(E${subtotal}*0.1,0)`);
   assert.ok(titles.includes('全体メモ'));assert.ok(titles.includes('【備考】'));
-  assert.equal(payload.totalAmount,250000);assert.equal(resized.length,payload.items.length);
+  assert.equal(payload.totalAmount,250000+REFERENCE_TOTAL);assert.equal(resized.length,payload.items.length);
 });
 
 function nodes(node) { return !node||typeof node!=='object'?[]:[node,...[node.props?.children].flat(Infinity).flatMap(nodes)]; }
 function nodeText(node) {return typeof node==='string'?node:!node||typeof node!=='object'?'':[node.props?.children].flat(Infinity).map(nodeText).join('');}
-function controls(kind) {
+function controls(kind, customInitial, customRoomType) {
   const React=require('react');let states=[],index=0,effects=[],saved;
-  const initial=item(kind,{selectedOption:'keep',selectedOptionLabel:'既存残し',ubBodySize:'1216',senmenBodySize:'W600'});
-  const roomType={door:'YOSHITSU',ub:'UB',senmen:'SENMEN',kitchen:'KITCHEN',toilet:'TOILET'}[kind];
+  const initial=customInitial || item(kind,{selectedOption:'keep',selectedOptionLabel:'既存残し',ubBodySize:'1216',senmenBodySize:'W600'});
+  const roomType=customRoomType || {door:'YOSHITSU',ub:'UB',senmen:'SENMEN',kitchen:'KITCHEN',toilet:'TOILET'}[kind];
   const app={state:{...state([]),generatedRooms:[{roomKey:'R1',roomType,label:'検証室'}],editingWorkItem:initial},
     addWorkItem:row=>{saved=row},setEditingWorkItem(){},setStep(){}};
   const stub=()=>null;
@@ -234,4 +235,149 @@ for(const kind of ['door','ub','senmen','kitchen','toilet'])test(`${kind}: real 
   else ui.click(tree,'既存残し');
   tree=ui.render();const keep=ui.save(tree);
   assert.equal(output.exchangeSelected(keep),false);assert.equal(output.buildQuoteOutputItems(state([keep])).length,1);
+});
+
+test('plate steppers stay inside the unchanged photo cards, operate independently and restore saved quantities',async()=>{
+  const initial={...item('door'),workItemId:'R1_zentai_concent',baseWorkItemId:'R1_zentai_concent',title:'コンセント・スイッチプレート',unitPrice:500,lineSubtotal:0,
+    concentSwitchTypes:[],concentSwitchQuantities:{round:0,square:0,advance:0}};
+  const ui=controls('plates',initial,'ZENTAI');let tree=ui.render();
+  const find=(label,type='button')=>nodes(tree).find(n=>n.type===type&&n.props['aria-label']===label);
+  assert.equal(nodes(tree).filter(n=>n.type==='input'&&n.props.type==='number'&&n.props.step==='1').length,0);
+  const photos=nodes(tree).filter(n=>n.type==='img');assert.equal(photos.length,3);
+  assert.deepEqual(photos.map(n=>n.props.alt),['ラウンド','スクエア','アドバンス']);
+  assert.ok(photos.every(n=>n.props.className==='h-28 w-full object-contain rounded-md bg-muted'));
+  for(const [name,count] of [['ラウンド',2],['スクエア',3],['アドバンス',1]])for(let i=0;i<count;i++){find(`${name} 数量を増やす`).props.onClick();tree=ui.render();}
+  find('アドバンス 数量を減らす').props.onClick();tree=ui.render();
+  assert.equal(find('アドバンス 数量を減らす').props.disabled,true);
+  find('アドバンス 数量を減らす').props.onClick();tree=ui.render();
+  assert.equal(find('アドバンス 数量','span').props.children,0);
+  assert.equal(find('ラウンド 数量','span').props.children,2);assert.equal(find('スクエア 数量','span').props.children,3);
+  for(const button of nodes(tree).filter(n=>n.type==='button'))assert.equal(nodes(button).slice(1).some(n=>n.type==='button'),false);
+  const saved=ui.save(tree);assert.equal(saved.qty,5);assert.equal(saved.lineSubtotal,2500);
+  const before=JSON.stringify(saved);const snapshot=store.projectSnapshot(state([saved]));
+  const disk=new Map(),cache={};
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/shared-project-cache.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,
+    {exports:cache,localStorage:{setItem:(key,value)=>disk.set(key,value),getItem:key=>disk.get(key)}});
+  cache.writeSharedCache('plate-save-test',{projects:[],staff:[],pending:{},draft:snapshot});
+  const persisted=cache.readSharedCache('plate-save-test').draft;ui.restore(persisted.selectedWorkItems[0]);tree=ui.render();
+  assert.equal(find('ラウンド 数量','span').props.children,2);assert.equal(find('スクエア 数量','span').props.children,3);assert.equal(find('アドバンス 数量','span').props.children,0);
+  const payload=await route().post(persisted.selectedWorkItems),variants=payload.items.filter(i=>!i.quoteFixed);
+  assert.equal(variants.length,3);assert.equal(payload.totalAmount,2500+REFERENCE_TOTAL);
+  for(const [kind,label,qty] of [['round','ラウンド',2],['square','スクエア',3],['advance','アドバンス',0]]){
+    const row=variants.find(i=>i.concentSwitchType===kind);assert.ok(row);assert.equal(row.qty,qty);assert.equal(row.unitPrice,500);assert.match(row.title,new RegExp(label));
+  }
+  assert.equal(JSON.stringify(saved),before);
+});
+test('intercom removes only the redundant top selection and retains the subsequent input/save behavior',()=>{
+  const intercom={...item('door'),workItemId:'R1_zentai_intercom',baseWorkItemId:'R1_zentai_intercom',title:'インターホン',selectedOption:'select',selectedOptionLabel:'選択'};
+  const ui=controls('intercom',intercom,'ZENTAI');let tree=ui.render();
+  assert.ok(!nodes(tree).some(n=>n.type==='label'&&nodeText(n)==='仕様選択'));
+  assert.ok(!nodes(tree).some(n=>n.type==='button'&&nodeText(n)==='選択'));
+  assert.ok(nodes(tree).some(n=>n.type==='label'&&nodeText(n)==='オートロック'));
+  ui.click(tree,'有');tree=ui.render();ui.click(tree,'移設有');tree=ui.render();
+  const saved=ui.save(tree);assert.equal(saved.intercomAutoLock,'有');assert.equal(saved.intercomDetail,'移設有');assert.equal(saved.selectedOption,'select');
+});
+test('entrance storage keeps mirror selections, shape photos and stored images but removes the mirror upload area',()=>{
+  const storage={...item('door'),workItemId:'R1_genkan_storage',baseWorkItemId:'R1_genkan_storage',title:'玄関収納',storageShape:'コの字',storageMirror:'鏡有',
+    storageMirrorKonojiPhoto:'saved-mirror-photo',storageShapeKonojiImage:'saved-shape-photo'};
+  const ui=controls('storage',storage,'GENKAN');let tree=ui.render();
+  for(const label of ['鏡有','鏡無','コの字','二の字','下台のみ','トール'])assert.ok(nodes(tree).some(n=>n.type==='button'&&nodeText(n)===label),label);
+  assert.equal(nodes(tree).filter(n=>n.type==='input'&&n.props.type==='file').length,0);
+  assert.doesNotMatch(nodeText(tree),/鏡有写真|鏡無写真|写真を選択|写真を挿入するエリア/);
+  assert.ok(nodes(tree).filter(n=>n.type==='img').length>=4);
+  const saved=ui.save(tree);assert.equal(saved.storageMirrorKonojiPhoto,'saved-mirror-photo');assert.equal(saved.storageShapeKonojiImage,'saved-shape-photo');
+  ui.click(tree,'鏡無');tree=ui.render();assert.equal(ui.save(tree).storageMirror,'鏡無');
+  assert.equal(nodes(tree).filter(n=>n.type==='input'&&n.props.type==='file').length,0);
+});
+test('fixed rows always print first and last with exact notes, blank prices and unchanged formulas, even for an empty estimate',async()=>{
+  const api=route(),payload=await api.post([]),again=await api.post([]);
+  assert.equal(payload.items.length,28);assert.equal(payload.requestId,again.requestId);assert.equal(payload.totalAmount,REFERENCE_TOTAL);
+  assert.equal(payload.items[0].category,'仮設工事');assert.equal(payload.items[0].itemName,'養生、清掃、片付け');assert.equal(payload.items[0].note,'※室内養生含む');
+  const footer=payload.items.at(-1);
+  assert.equal(footer.category,'その他');assert.equal(footer.itemName,'諸経費');assert.equal(footer.note,'※駐車場代、交通費、消耗品費用、配送費、荷揚げ費用、工事申請、近隣挨拶など');
+  const {context,sheet,cells}=gasSheet();context.writeToOriginalTemplate_(sheet,'宛名','様','空見積',context.groupItemsByRoom_(payload.items),0,'');
+  assert.equal(cells.get('9:1'),'■仮設工事');assert.equal(cells.get('10:1'),'養生、清掃、片付け\n※室内養生含む');
+  assert.equal(cells.get('11:1'),'■全体');assert.equal(cells.get('29:1'),'■電気・設備等');
+  assert.equal(cells.get('39:1'),'■その他');assert.equal(cells.get('40:1'),'諸経費\n'+footer.note);
+  for(const row of [10,40]){assert.equal(cells.has(`${row}:4`),false);assert.equal(cells.get(`${row}:5`),`=IF(D${row}="","",B${row}*D${row})`);}
+  const subtotal=[...cells].find(([key,text])=>key.endsWith(':1')&&text==='小計')[0].split(':')[0];
+  assert.match(cells.get(`${subtotal}:5`),/^=SUM\(E9:E40\)\+E\d+$/);
+});
+test('fixed item consolidation preserves existing entered quantities and prices and never mutates stored selections',()=>{
+  const existing={...item('door'),workItemId:'manual-overhead',baseWorkItemId:'manual-overhead',instanceId:'entered-overhead',title:'諸経費',qty:2,unitPrice:1200,lineSubtotal:2400,roomLabel:'その他'};
+  const input=state([{...item('toilet'),roomLabel:'その他'},existing,{...existing,instanceId:'duplicate-overhead'},
+    {...item('door'),workItemId:'manual-protection',baseWorkItemId:'manual-protection',instanceId:'protection',title:'別の仮設作業',roomLabel:'仮設工事'}]);
+  const original=JSON.stringify(input);const rows=output.buildSpreadsheetOutputItems(input),again=output.buildSpreadsheetOutputItems(input);
+  assert.equal(rows[0].title,'養生、清掃、片付け');assert.equal(rows.at(-1).title,'諸経費');
+  assert.equal(rows.filter(i=>i.title==='諸経費').length,1);assert.equal(rows.filter(i=>i.title==='養生、清掃、片付け').length,1);
+  assert.equal(rows.at(-1).unitPrice,1200);assert.equal(rows.at(-1).qty,2);assert.equal(rows.at(-1).quoteUnpriced,false);
+  assert.equal(JSON.stringify(rows),JSON.stringify(again));assert.equal(JSON.stringify(input),original);
+  const {context}=gasSheet();const groups=context.groupItemsByRoom_(rows);assert.equal(groups[0].roomLabel,'仮設工事');assert.equal(groups.at(-1).roomLabel,'その他');
+  assert.equal(groups.at(-1).items.at(-1).title,'諸経費');
+});
+test('legacy plate quantities remain unchanged while the active API expands new per-type quantities only once',async()=>{
+  const legacy={...item('door'),workItemId:'R1_zentai_concent',baseWorkItemId:'R1_zentai_concent',title:'コンセント・スイッチプレート',concentSwitchType:'square',qty:4,unitPrice:500,lineSubtotal:2000};
+  const payload=await route().post([legacy]);const rows=payload.items.filter(i=>!i.quoteFixed);
+  assert.equal(rows.length,1);assert.equal(rows[0].qty,4);assert.equal(payload.totalAmount,2000+REFERENCE_TOTAL);
+});
+
+test('attached reference sections retain all 26 quantities, units, prices, amounts and service entries',()=>{
+  const rows=output.buildSpreadsheetOutputItems(state([]));
+  const general=rows.filter(row=>row.roomLabel==='全体'),electrical=rows.filter(row=>row.roomLabel==='電気・設備等');
+  const expectedGeneral=[
+    ['解体工事',1,'式',390000,390000],['産廃処分費',1,'式',110000,110000],['アスベスト調査費用',1,'式',20000,20000],
+    ['フローリング 施工',66,'㎡',5500,363000],['スマート巾木施工',60,'m',1100,66000],['クロス貼替',450,'m',990,445500],
+    ['涙目設置（各所）',0,'',0,0],['建付調整',1,'式',18000,18000],['網戸貼替（ブラックネット）',1,'式',35000,35000],
+    ['点検口各所交換',1,'式',18000,18000],['ACアンカー撤去（補修共）',0,'',0,0],['AC設置',1,'式',40000,40000],
+    ['シート工事',1,'式',110000,110000],['ハウスクリーニング',1,'式',85000,85000],['各所養生',1,'式',5000,5000],
+    ['カーテンレール 交換',1,'式',18000,18000],['リペア工事',1,'式',40000,40000],
+  ];
+  const expectedElectrical=[
+    ['各電気関係交換',35000],['各電気関係新設・移設',35000],['設備点検①',25000],['設備点検②',8000],['設備点検③',8000],
+    ['シーリングライト取付',5000],['分電盤交換',48000],['給湯器交換',35000],['ガス工事',40000],
+  ];
+  assert.equal(general.length,17);assert.equal(electrical.length,9);
+  expectedGeneral.forEach(([prefix,qty,unit,price,amount],i)=>{
+    const row=general[i];assert.ok(row.title.startsWith(prefix));assert.equal(row.quoteTitle,row.title);
+    assert.equal(row.qty,qty);assert.equal(row.unit,unit);assert.equal(row.unitPrice,price);assert.equal(row.lineSubtotal,amount);
+  });
+  expectedElectrical.forEach(([prefix,price],i)=>{
+    const row=electrical[i];assert.ok(row.title.startsWith(prefix));assert.equal(row.qty,1);assert.equal(row.unit,'式');assert.equal(row.unitPrice,price);assert.equal(row.lineSubtotal,price);
+  });
+  assert.equal(general[3].title,'フローリング 施工（L45・ボンド共※収納内含む・材料支給）');
+  assert.equal(general[4].title,'スマート巾木施工（不陸対応・巾木キャップ共）※収納内含む・材料支給');
+  assert.match(electrical[4].title,/TELコンセントスチール入線テスト.*【IDF～宅内～移設箇所】.*※写真撮影共/);
+  assert.equal(general.filter(row=>row.quoteService).length,2);assert.equal(total(general),1763500);assert.equal(total(electrical),239000);
+  assert.equal(total(rows),REFERENCE_TOTAL);
+});
+
+test('GAS output places reference sections above other expenses and displays service without quantity or price',async()=>{
+  const payload=await route().post([]),{context,sheet,cells}=gasSheet();
+  const groups=context.groupItemsByRoom_(payload.items);
+  assert.equal(JSON.stringify(groups.map(group=>group.roomLabel)),JSON.stringify(['仮設工事','全体','電気・設備等','その他']));
+  assert.equal(JSON.stringify(groups.map(group=>group.items.length)),JSON.stringify([1,17,9,1]));
+  context.writeToOriginalTemplate_(sheet,'宛名','様','画像内容確認',groups,0,'');
+  for(const row of [18,22]){
+    assert.equal(cells.get(`${row}:5`),'サービス');
+    for(const column of [2,3,4])assert.equal(cells.has(`${row}:${column}`),false);
+  }
+  assert.equal(cells.get('15:2'),66);assert.equal(cells.get('15:3'),'㎡');assert.equal(cells.get('15:4'),5500);assert.equal(cells.get('15:5'),'=B15*D15');
+  assert.equal(cells.get('16:2'),60);assert.equal(cells.get('16:4'),1100);
+  assert.equal(cells.get('17:2'),450);assert.equal(cells.get('17:4'),990);
+  let sheetSubtotal=0;
+  for(let row=9;row<=40;row++)if(cells.get(`${row}:5`)===`=B${row}*D${row}`)sheetSubtotal+=cells.get(`${row}:2`)*cells.get(`${row}:4`);
+  assert.equal(sheetSubtotal,REFERENCE_TOTAL);assert.equal(payload.totalAmount,sheetSubtotal);
+  assert.equal(sheetSubtotal+Math.round(sheetSubtotal*0.1),2202750);
+});
+
+test('reference additions retain unrelated selections and reuse identical existing rows without mutating saved data',()=>{
+  const ordinary={...item('door'),workItemId:'custom-room-floor',baseWorkItemId:'custom-room-floor',title:'既存の工事項目',selectedOption:'flooring',qty:3,unitPrice:4000,lineSubtotal:12000};
+  const entered={...ordinary,workItemId:'entered-demolition',baseWorkItemId:'entered-demolition',instanceId:'entered-demolition',roomLabel:'全体',title:'解体工事',qty:2,unitPrice:12345,lineSubtotal:24690};
+  const input=state([ordinary,entered,{...entered,instanceId:'duplicate-demolition'}]),before=JSON.stringify(input);
+  const rows=output.buildSpreadsheetOutputItems(input),again=output.buildSpreadsheetOutputItems(input);
+  assert.equal(rows.length,29);assert.equal(rows.filter(row=>row.title==='解体工事').length,1);
+  const reused=rows.find(row=>row.title==='解体工事');assert.equal(reused.qty,2);assert.equal(reused.unitPrice,12345);
+  const preserved=rows.find(row=>row.workItemId===ordinary.workItemId);assert.equal(preserved.qty,3);assert.equal(preserved.unitPrice,4000);assert.equal(preserved.selectedOption,'flooring');
+  assert.equal(total(rows),1649190);assert.equal(rows.at(-1).title,'諸経費');
+  assert.equal(JSON.stringify(rows),JSON.stringify(again));assert.equal(JSON.stringify(input),before);
 });

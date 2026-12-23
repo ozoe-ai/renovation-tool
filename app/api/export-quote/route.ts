@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 ﻿import { NextRequest, NextResponse } from "next/server";
 import type { AppState } from "@/lib/types";
-import { buildQuoteOutputItems } from "@/lib/quote-output";
+import { buildSpreadsheetOutputItems } from "@/lib/quote-output";
 
 export const runtime = "nodejs";
 
@@ -319,19 +319,19 @@ function normalizeRoomLabel(label: string) {
 }
 
 function calculateTotal(state: AppState) {
-  return buildQuoteOutputItems(state).reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.unitPrice) || 0), 0);
+  return buildSpreadsheetOutputItems(state).reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.unitPrice) || 0), 0);
 }
 
 function buildGasItems(state: AppState) {
   const seen = new Set<string>();
 
-  return buildQuoteOutputItems(state).reduce<GasItemPayload[]>((items, item) => {
+  return buildSpreadsheetOutputItems(state).reduce<GasItemPayload[]>((items, item) => {
     const key = dedupeKey(item);
     if (seen.has(key)) return items;
     seen.add(key);
 
     const selections = item.quoteTitle ? [] : buildSelections(item);
-    const note = formatNote(item.note);
+    const note = item.quoteFixed ? item.note || "" : formatNote(item.note);
     const title = item.quoteTitle ? [item.quoteTitle, note].filter(Boolean).join("\n") : formatSpreadsheetItemName(item.title, selections, note);
 
     items.push({

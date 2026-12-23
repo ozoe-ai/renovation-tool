@@ -1,11 +1,14 @@
 import type { AppState, SelectedWorkItem } from "./types";
 import { getWorkItemsForRoom } from "./config";
+import { expandItemVariants } from "./item-variants";
 
 type Family = "door" | "ub" | "senmen" | "kitchen" | "toilet";
 export type QuoteOutputItem = SelectedWorkItem & {
   quoteTitle?: string;
   quoteUnpriced?: boolean;
   quoteGenerated?: boolean;
+  quoteFixed?: boolean;
+  quoteService?: boolean;
 };
 type Fields = Record<string, unknown>;
 const fields = (item: SelectedWorkItem) => item as unknown as Fields;
@@ -194,4 +197,81 @@ export function buildQuoteOutputItems(state: AppState): QuoteOutputItem[] {
     });
     return [parent,...children];
   });
+}
+
+type ReferenceRow = readonly [id: string, title: string, qty: number, unit: string, unitPrice: number, service?: boolean];
+const REFERENCE_SECTIONS: readonly {id: string; category: string; rows: readonly ReferenceRow[]}[] = [
+  {id:"general",category:"全体",rows:[
+    ["demolition","解体工事",1,"式",390000],
+    ["waste","産廃処分費",1,"式",110000],
+    ["asbestos","アスベスト調査費用　目視程度",1,"式",20000],
+    ["flooring","フローリング 施工（L45・ボンド共※収納内含む・材料支給）",66,"㎡",5500],
+    ["skirting","スマート巾木施工（不陸対応・巾木キャップ共）※収納内含む・材料支給",60,"m",1100],
+    ["wallpaper","クロス貼替（壁面・天井　収納内含む・一部アクセントクロス有）",450,"m",990],
+    ["bumpers","涙目設置（各所）",0,"",0,true],
+    ["adjustments","建付調整（玄関扉・サッシ・網戸・クレセント等　※調整不可の場合は部品交換（別途見積）",1,"式",18000],
+    ["screens","網戸貼替（ブラックネット）",1,"式",35000],
+    ["access-panels","点検口各所交換　※材工共",1,"式",18000],
+    ["ac-anchors","ACアンカー撤去（補修共）",0,"",0,true],
+    ["ac-installation","AC設置　※材料支給",1,"式",40000],
+    ["sheet","シート工事（玄関扉、窓枠、玄関枠）",1,"式",110000],
+    ["cleaning","ハウスクリーニング（美装完了の張り紙不要）",1,"式",85000],
+    ["protection","各所養生（土間：透明テーブル用フィルム・白養生テープ　各排水・トイレ：ラップ養生）",1,"式",5000],
+    ["curtain-rails","カーテンレール 交換（ホワイト・ダブル）　※材工共",1,"式",18000],
+    ["repair","リペア工事",1,"式",40000],
+  ]},
+  {id:"electrical",category:"電気・設備等",rows:[
+    ["replacement","各電気関係交換（スイッチ・コンセント・貫通材・ローゼット・非常ボタン交換　※外部共）",1,"式",35000],
+    ["installation","各電気関係新設・移設（スイッチ・TEL【CD管仕込み共】・AC・TV・コンセント・ローゼット等）",1,"式",35000],
+    ["inspection-1","設備点検①（既存設備テスト・水圧検査・漏水検査・同時排水検査　※写真撮影共）",1,"式",25000],
+    ["inspection-2","設備点検②（ガス漏れ検査・大阪ガス点火テスト・TV同時視聴確認　※写真撮影共）",1,"式",8000],
+    ["inspection-3","設備点検③（TELコンセントスチール入線テスト　【IDF～宅内～移設箇所】　※写真撮影共",1,"式",8000],
+    ["ceiling-light","シーリングライト取付　※材料支給",1,"式",5000],
+    ["distribution-board","分電盤交換（カバー無）　※材工共",1,"式",48000],
+    ["water-heater","給湯器交換 ※材料支給",1,"式",35000],
+    ["gas","ガス工事",1,"式",40000],
+  ]},
+];
+
+// Fixed rows belong to the output, not to stored room selections.
+export function buildSpreadsheetOutputItems(state: AppState): QuoteOutputItem[] {
+  const rows = buildQuoteOutputItems(state).flatMap(row => (row.baseWorkItemId || row.workItemId).endsWith("zentai_concent")
+    ? expandItemVariants([row]) as QuoteOutputItem[] : [row]);
+  const fixed = [
+    {id:"preliminaries",category:"仮設工事",title:"養生、清掃、片付け",note:"※室内養生含む"},
+    {id:"overheads",category:"その他",title:"諸経費",note:"※駐車場代、交通費、消耗品費用、配送費、荷揚げ費用、工事申請、近隣挨拶など"},
+  ];
+  const matches = (row: QuoteOutputItem, definition: typeof fixed[number]) => row.title.trim() === definition.title
+    || row.workItemId === `quote:fixed:${definition.id}`;
+  const fixedRows = fixed.map((definition): QuoteOutputItem => {
+    const existing = rows.find(row => matches(row,definition));
+    return {
+      qty:1,unit:"式",unitPrice:0,lineSubtotal:0,
+      ...existing,
+      quoteUnpriced:existing ? existing.quoteUnpriced === true : true,
+      workItemId:`quote:fixed:${definition.id}`,instanceId:`quote:fixed:${definition.id}`,
+      roomKey:`quote:fixed:${definition.id}`,roomLabel:definition.category,
+      title:definition.title,quoteTitle:definition.title,note:definition.note,
+      selectedOption:"",selectedOptionLabel:"",quoteFixed:true,
+    };
+  });
+  const referenceMatches = (row: QuoteOutputItem, section: typeof REFERENCE_SECTIONS[number], definition: ReferenceRow) =>
+    row.workItemId === `quote:reference:${section.id}:${definition[0]}`
+    || (row.roomLabel === section.category && row.title.trim() === definition[1]);
+  const referenceRows = REFERENCE_SECTIONS.flatMap(section => section.rows.map((definition): QuoteOutputItem => {
+    const existing = rows.find(row => referenceMatches(row,section,definition));
+    if (existing) return existing;
+    const [id,title,qty,unit,unitPrice,service] = definition;
+    return {workItemId:`quote:reference:${section.id}:${id}`,instanceId:`quote:reference:${section.id}:${id}`,
+      roomKey:`quote:reference:${section.id}`,roomLabel:section.category,title,quoteTitle:title,
+      qty,unit,unitPrice,lineSubtotal:qty*unitPrice,selectedOption:"",selectedOptionLabel:"",quoteFixed:true,quoteService:!!service};
+  }));
+  const body = rows.filter(row => !fixed.some(definition => matches(row,definition))
+    && !REFERENCE_SECTIONS.some(section => section.rows.some(definition => referenceMatches(row,section,definition))));
+  // Preserve grouping while keeping the fixed item first/last even when these categories already exist.
+  return [fixedRows[0], ...body.filter(row => row.roomLabel === "仮設工事"),
+    ...body.filter(row => !["仮設工事","全体","電気・設備等","その他"].includes(row.roomLabel)),
+    ...body.filter(row => row.roomLabel === "全体"), ...referenceRows.filter(row => row.roomLabel === "全体"),
+    ...body.filter(row => row.roomLabel === "電気・設備等"), ...referenceRows.filter(row => row.roomLabel === "電気・設備等"),
+    ...body.filter(row => row.roomLabel === "その他"), fixedRows[1]];
 }

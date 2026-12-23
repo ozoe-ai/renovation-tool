@@ -1995,7 +1995,7 @@ export function WorkDetailScreen() {
         )}
 
   {/* Option Selection */}
-  {masterDef && masterDef.options.length > 0 && !isLdkStorageInside && !isYoshitsuStorageInsideLike && !isToiletStorage && !isKitchenBody && (
+  {masterDef && masterDef.options.length > 0 && !isLdkStorageInside && !isYoshitsuStorageInsideLike && !isToiletStorage && !isKitchenBody && !isZentaiIntercom && (
   <div className="space-y-2">
   <label className="text-sm font-medium text-foreground block">{isWashitsuSwitch ? "既存" : "仕様選択"}</label>
   <div className="flex flex-wrap gap-2">
@@ -2235,60 +2235,6 @@ export function WorkDetailScreen() {
                       {mirror}
                     </button>
                   ))}
-                </div>
-              </div>
-            )}
-            {showStorageMirror && storageMirror && (
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground block">
-                  {storageMirror}写真
-                </label>
-                <div className="border border-dashed border-input rounded-lg p-4 text-center space-y-3">
-                  {(
-                    storageMirror === "鏡有"
-                      ? storageShape === "コの字"
-                        ? storageMirrorKonojiPhoto
-                        : storageMirrorTallPhoto
-                      : storageShape === "コの字"
-                        ? storageShapeKonojiImage
-                        : storageShapeTallImage
-                  ) ? (
-                    <img
-                      src={
-                        storageMirror === "鏡有"
-                          ? storageShape === "コの字"
-                            ? storageMirrorKonojiPhoto
-                            : storageMirrorTallPhoto
-                          : storageShape === "コの字"
-                            ? storageShapeKonojiImage
-                            : storageShapeTallImage
-                      }
-                      alt={`${storageShape}${storageMirror}写真`}
-                      className="max-h-40 mx-auto rounded"
-                    />
-                  ) : (
-                    <p className="text-xs text-muted-foreground">写真を挿入するエリア</p>
-                  )}
-                  <label className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-input px-4 py-2 text-sm font-medium text-foreground hover:bg-accent">
-                    写真を選択
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="sr-only"
-                      onChange={(event) => {
-                        const setter =
-                          storageMirror === "鏡有"
-                            ? storageShape === "コの字"
-                              ? setStorageMirrorKonojiPhoto
-                              : setStorageMirrorTallPhoto
-                            : storageShape === "コの字"
-                              ? setStorageShapeKonojiImage
-                              : setStorageShapeTallImage;
-                        handlePhotoChange(event.target.files?.[0], setter);
-                        event.currentTarget.value = "";
-                      }}
-                    />
-                  </label>
                 </div>
               </div>
             )}
@@ -3203,44 +3149,40 @@ export function WorkDetailScreen() {
                 { value: "square", label: "スクエア" },
                 { value: "advance", label: "アドバンス" },
               ].map((opt) => (
-                <button
+                <div
                   key={opt.value}
-                  type="button"
-                  onClick={() => setConcentSwitchTypes((prev) => prev.includes(opt.value) ? prev.filter((value) => value !== opt.value) : [...prev, opt.value])}
-                  aria-pressed={concentSwitchTypes.includes(opt.value)}
                   className={`rounded-lg border p-3 text-center space-y-2 transition-colors ${
                     concentSwitchTypes.includes(opt.value) ? "border-primary bg-[#DCEEFF]" : "border-input hover:bg-[#EAF4FC]"
                   }`}
                 >
+                  <button
+                    type="button"
+                    onClick={() => setConcentSwitchTypes((prev) => prev.includes(opt.value) ? prev.filter((value) => value !== opt.value) : [...prev, opt.value])}
+                    aria-pressed={concentSwitchTypes.includes(opt.value)}
+                    className="w-full space-y-2"
+                  >
                   <img src={CONCENT_SWITCH_IMAGES[opt.value]} alt={opt.label} className="h-28 w-full object-contain rounded-md bg-muted" />
                   <span className="block text-sm font-medium text-foreground">{opt.label}</span>
-                </button>
-              ))}
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { value: "square", label: "スクエア" },
-                { value: "round", label: "ラウンド" },
-                { value: "advance", label: "アドバンス" },
-              ].map((opt) => (
-                <div key={opt.value}>
-                  <label className="text-sm font-medium text-foreground block mb-1.5">{opt.label} 数量</label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="1"
-                    value={concentSwitchQuantities[opt.value] === 0 ? "" : concentSwitchQuantities[opt.value]}
-                    onChange={(e) => {
-                      const nextQty = parseIntegerQuantity(e.target.value);
-                      setConcentSwitchQuantities((prev) => ({ ...prev, [opt.value]: nextQty }));
-                    }}
-                    onFocus={(e) => { if (concentSwitchQuantities[opt.value] === 0) e.currentTarget.select(); }}
-                    onBlur={(e) => {
-                      const nextQty = parseIntegerQuantity(e.target.value);
-                      setConcentSwitchQuantities((prev) => ({ ...prev, [opt.value]: nextQty }));
-                    }}
-                    className="w-full border border-input rounded-lg px-3 py-2.5 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                  />
+                  </button>
+                  <div className="flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      aria-label={`${opt.label} 数量を減らす`}
+                      disabled={!concentSwitchQuantities[opt.value]}
+                      onClick={() => setConcentSwitchQuantities((prev) => ({ ...prev, [opt.value]: Math.max(0, parseIntegerQuantity(String(prev[opt.value] ?? 0)) - 1) }))}
+                      className="w-8 h-8 rounded-full border border-input flex items-center justify-center text-foreground hover:bg-accent disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    >－</button>
+                    <span className="text-sm font-medium text-foreground" aria-label={`${opt.label} 数量`} aria-live="polite">{concentSwitchQuantities[opt.value] ?? 0}</span>
+                    <button
+                      type="button"
+                      aria-label={`${opt.label} 数量を増やす`}
+                      onClick={() => {
+                        setConcentSwitchQuantities((prev) => ({ ...prev, [opt.value]: parseIntegerQuantity(String(prev[opt.value] ?? 0)) + 1 }));
+                        setConcentSwitchTypes((prev) => prev.includes(opt.value) ? prev : [...prev, opt.value]);
+                      }}
+                      className="w-8 h-8 rounded-full border border-input flex items-center justify-center text-foreground hover:bg-accent transition-colors"
+                    >＋</button>
+                  </div>
                 </div>
               ))}
             </div>

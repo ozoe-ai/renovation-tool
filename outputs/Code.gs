@@ -101,14 +101,19 @@ if (displayText.indexOf("\n") >= 0) {
 }
 
 setNoteTextRed_(sheet.getRange(row, 1));
-      sheet.getRange(row, 2).setValue(optionalNumber_(item, ['qty', 'quantity', 'count']));
-      sheet.getRange(row, 3).setValue(optionalText_(item, ['unit']));
-      if (item.quoteUnpriced) {
-        sheet.getRange(row, 4).clearContent();
-        sheet.getRange(row, 5).setFormula('=IF(D' + row + '="","",B' + row + '*D' + row + ')');
+      if (item.quoteService) {
+        sheet.getRange(row, 2, 1, 4).clearContent();
+        sheet.getRange(row, 5).setValue('サービス');
       } else {
-        sheet.getRange(row, 4).setValue(optionalNumber_(item, ['unitPrice', 'price']));
-        sheet.getRange(row, 5).setFormula('=B' + row + '*D' + row);
+        sheet.getRange(row, 2).setValue(optionalNumber_(item, ['qty', 'quantity', 'count']));
+        sheet.getRange(row, 3).setValue(optionalText_(item, ['unit']));
+        if (item.quoteUnpriced) {
+          sheet.getRange(row, 4).clearContent();
+          sheet.getRange(row, 5).setFormula('=IF(D' + row + '="","",B' + row + '*D' + row + ')');
+        } else {
+          sheet.getRange(row, 4).setValue(optionalNumber_(item, ['unitPrice', 'price']));
+          sheet.getRange(row, 5).setFormula('=B' + row + '*D' + row);
+        }
       }
       sheet.getRange(row, 6).setValue(optionalNumber_(item, ['cost', 'costPrice']));
       sheet.getRange(row, 7).setValue(optionalText_(item, ['vendor', 'supplier', 'contractor']));
